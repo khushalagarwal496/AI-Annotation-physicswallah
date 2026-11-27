@@ -1,0 +1,52 @@
+[
+  {
+    "start": 0.0,
+    "end": 9.0,
+    "text": " So, the question reads as find the distance between the points A 1, 2 and 4, 6 options"
+  },
+  {
+    "start": 9.0,
+    "end": 13.0,
+    "text": " are 3 units, 4 units, 5 units and 6 units."
+  },
+  {
+    "start": 13.0,
+    "end": 21.0,
+    "text": " We know that distance between 2 points is given as under root of x 2 minus x 1 whole square"
+  },
+  {
+    "start": 21.0,
+    "end": 25.0,
+    "text": " plus y 2 minus y 1 whole square."
+  },
+  {
+    "start": 25.0,
+    "end": 30.0,
+    "text": " If there is z coordinate, we will also write plus z 2 minus z 1 whole square."
+  },
+  {
+    "start": 30.0,
+    "end": 39.0,
+    "text": " So, doing this calculation, we will get x 2 as 4 and we will write as 4 minus 1 whole square"
+  },
+  {
+    "start": 39.0,
+    "end": 45.0,
+    "text": " plus y 2 is 6. So, we will write as 6 minus 2 whole square."
+  },
+  {
+    "start": 45.0,
+    "end": 53.8,
+    "text": " So, d comes out to be under root of re square plus 4 square which will be equal to under root"
+  },
+  {
+    "start": 53.8,
+    "end": 64.8,
+    "text": " of 9 plus 16 which comes out to be under root 25. So, the answer will be d is equal to 5 units."
+  },
+  {
+    "start": 64.8,
+    "end": 69.8,
+    "text": " So, option number c will be the answer. Thank you."
+  }
+]

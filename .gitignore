@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+*.local
+*.mov
+input_files/*.wav
+input_files/*.mov
+reference_assets/
+frames_1mov
+output/test_frames
+output/sync_verify_frames
+output/ref_frames
+output/final_teaching_video.mp4

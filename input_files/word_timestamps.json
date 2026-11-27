@@ -1,0 +1,980 @@
+[
+  {
+    "word": " So,",
+    "start": 0.84,
+    "end": 1.6,
+    "probability": 0.16
+  },
+  {
+    "word": " the",
+    "start": 2.06,
+    "end": 2.32,
+    "probability": 0.98
+  },
+  {
+    "word": " question",
+    "start": 2.32,
+    "end": 2.7,
+    "probability": 0.93
+  },
+  {
+    "word": " reads",
+    "start": 2.7,
+    "end": 3.14,
+    "probability": 0.88
+  },
+  {
+    "word": " as",
+    "start": 3.14,
+    "end": 3.76,
+    "probability": 0.83
+  },
+  {
+    "word": " find",
+    "start": 3.76,
+    "end": 4.06,
+    "probability": 0.5
+  },
+  {
+    "word": " the",
+    "start": 4.06,
+    "end": 4.28,
+    "probability": 0.99
+  },
+  {
+    "word": " distance",
+    "start": 4.28,
+    "end": 4.62,
+    "probability": 1.0
+  },
+  {
+    "word": " between",
+    "start": 4.62,
+    "end": 5.0,
+    "probability": 0.99
+  },
+  {
+    "word": " the",
+    "start": 5.0,
+    "end": 5.22,
+    "probability": 0.97
+  },
+  {
+    "word": " points",
+    "start": 5.22,
+    "end": 5.56,
+    "probability": 0.91
+  },
+  {
+    "word": " A",
+    "start": 5.56,
+    "end": 6.06,
+    "probability": 0.72
+  },
+  {
+    "word": " 1,",
+    "start": 6.06,
+    "end": 6.42,
+    "probability": 0.58
+  },
+  {
+    "word": " 2",
+    "start": 6.82,
+    "end": 7.02,
+    "probability": 0.92
+  },
+  {
+    "word": " and",
+    "start": 7.02,
+    "end": 7.56,
+    "probability": 0.88
+  },
+  {
+    "word": " 4,",
+    "start": 7.56,
+    "end": 7.82,
+    "probability": 0.99
+  },
+  {
+    "word": " 6",
+    "start": 8.06,
+    "end": 8.5,
+    "probability": 0.91
+  },
+  {
+    "word": " options",
+    "start": 8.5,
+    "end": 9.02,
+    "probability": 0.95
+  },
+  {
+    "word": " are",
+    "start": 9.02,
+    "end": 9.48,
+    "probability": 0.93
+  },
+  {
+    "word": " 3",
+    "start": 9.48,
+    "end": 9.72,
+    "probability": 0.75
+  },
+  {
+    "word": " units,",
+    "start": 9.72,
+    "end": 10.08,
+    "probability": 0.99
+  },
+  {
+    "word": " 4",
+    "start": 10.12,
+    "end": 10.5,
+    "probability": 0.99
+  },
+  {
+    "word": " units,",
+    "start": 10.5,
+    "end": 10.86,
+    "probability": 1.0
+  },
+  {
+    "word": " 5",
+    "start": 11.06,
+    "end": 11.3,
+    "probability": 0.99
+  },
+  {
+    "word": " units",
+    "start": 11.3,
+    "end": 11.64,
+    "probability": 1.0
+  },
+  {
+    "word": " and",
+    "start": 11.64,
+    "end": 12.14,
+    "probability": 0.91
+  },
+  {
+    "word": " 6",
+    "start": 12.14,
+    "end": 12.42,
+    "probability": 0.99
+  },
+  {
+    "word": " units.",
+    "start": 12.42,
+    "end": 12.86,
+    "probability": 0.98
+  },
+  {
+    "word": " We",
+    "start": 13.66,
+    "end": 13.7,
+    "probability": 0.97
+  },
+  {
+    "word": " know",
+    "start": 13.7,
+    "end": 13.96,
+    "probability": 0.83
+  },
+  {
+    "word": " that",
+    "start": 13.96,
+    "end": 14.28,
+    "probability": 1.0
+  },
+  {
+    "word": " distance",
+    "start": 14.28,
+    "end": 14.7,
+    "probability": 0.91
+  },
+  {
+    "word": " between",
+    "start": 14.7,
+    "end": 15.12,
+    "probability": 1.0
+  },
+  {
+    "word": " 2",
+    "start": 15.12,
+    "end": 15.48,
+    "probability": 0.83
+  },
+  {
+    "word": " points",
+    "start": 15.48,
+    "end": 15.94,
+    "probability": 0.98
+  },
+  {
+    "word": " is",
+    "start": 15.94,
+    "end": 16.24,
+    "probability": 0.97
+  },
+  {
+    "word": " given",
+    "start": 16.24,
+    "end": 16.5,
+    "probability": 1.0
+  },
+  {
+    "word": " as",
+    "start": 16.5,
+    "end": 17.02,
+    "probability": 1.0
+  },
+  {
+    "word": " under",
+    "start": 17.02,
+    "end": 17.2,
+    "probability": 0.79
+  },
+  {
+    "word": " root",
+    "start": 17.2,
+    "end": 17.48,
+    "probability": 0.99
+  },
+  {
+    "word": " of",
+    "start": 17.48,
+    "end": 18.1,
+    "probability": 0.97
+  },
+  {
+    "word": " x",
+    "start": 18.1,
+    "end": 18.56,
+    "probability": 0.77
+  },
+  {
+    "word": " 2",
+    "start": 18.56,
+    "end": 18.72,
+    "probability": 0.44
+  },
+  {
+    "word": " minus",
+    "start": 18.72,
+    "end": 19.14,
+    "probability": 0.44
+  },
+  {
+    "word": " x",
+    "start": 19.14,
+    "end": 19.58,
+    "probability": 0.99
+  },
+  {
+    "word": " 1",
+    "start": 19.58,
+    "end": 19.98,
+    "probability": 0.96
+  },
+  {
+    "word": " whole",
+    "start": 19.98,
+    "end": 20.42,
+    "probability": 0.75
+  },
+  {
+    "word": " square",
+    "start": 20.42,
+    "end": 20.8,
+    "probability": 0.98
+  },
+  {
+    "word": " plus",
+    "start": 20.8,
+    "end": 21.6,
+    "probability": 0.93
+  },
+  {
+    "word": " y",
+    "start": 21.6,
+    "end": 22.24,
+    "probability": 0.97
+  },
+  {
+    "word": " 2",
+    "start": 22.24,
+    "end": 22.44,
+    "probability": 0.96
+  },
+  {
+    "word": " minus",
+    "start": 22.44,
+    "end": 23.0,
+    "probability": 0.99
+  },
+  {
+    "word": " y",
+    "start": 23.0,
+    "end": 23.36,
+    "probability": 0.99
+  },
+  {
+    "word": " 1",
+    "start": 23.36,
+    "end": 23.92,
+    "probability": 0.95
+  },
+  {
+    "word": " whole",
+    "start": 23.92,
+    "end": 24.3,
+    "probability": 0.99
+  },
+  {
+    "word": " square.",
+    "start": 24.3,
+    "end": 24.66,
+    "probability": 0.98
+  },
+  {
+    "word": " If",
+    "start": 24.66,
+    "end": 25.44,
+    "probability": 0.23
+  },
+  {
+    "word": " there",
+    "start": 25.44,
+    "end": 25.84,
+    "probability": 0.97
+  },
+  {
+    "word": " is",
+    "start": 25.84,
+    "end": 25.84,
+    "probability": 0.99
+  },
+  {
+    "word": " z",
+    "start": 25.84,
+    "end": 26.08,
+    "probability": 0.79
+  },
+  {
+    "word": " coordinate,",
+    "start": 26.08,
+    "end": 26.5,
+    "probability": 0.79
+  },
+  {
+    "word": " we",
+    "start": 26.64,
+    "end": 26.7,
+    "probability": 0.25
+  },
+  {
+    "word": " will",
+    "start": 26.7,
+    "end": 26.96,
+    "probability": 0.83
+  },
+  {
+    "word": " also",
+    "start": 26.96,
+    "end": 27.12,
+    "probability": 0.94
+  },
+  {
+    "word": " write",
+    "start": 27.12,
+    "end": 27.4,
+    "probability": 0.99
+  },
+  {
+    "word": " plus",
+    "start": 27.4,
+    "end": 27.7,
+    "probability": 0.92
+  },
+  {
+    "word": " z",
+    "start": 27.7,
+    "end": 27.96,
+    "probability": 0.98
+  },
+  {
+    "word": " 2",
+    "start": 27.96,
+    "end": 28.12,
+    "probability": 0.38
+  },
+  {
+    "word": " minus",
+    "start": 28.12,
+    "end": 28.44,
+    "probability": 0.65
+  },
+  {
+    "word": " z",
+    "start": 28.44,
+    "end": 28.74,
+    "probability": 0.99
+  },
+  {
+    "word": " 1",
+    "start": 28.74,
+    "end": 29.02,
+    "probability": 0.95
+  },
+  {
+    "word": " whole",
+    "start": 29.02,
+    "end": 29.28,
+    "probability": 0.98
+  },
+  {
+    "word": " square.",
+    "start": 29.28,
+    "end": 29.66,
+    "probability": 0.98
+  },
+  {
+    "word": " So,",
+    "start": 30.34,
+    "end": 30.38,
+    "probability": 0.92
+  },
+  {
+    "word": " doing",
+    "start": 30.56,
+    "end": 30.76,
+    "probability": 0.91
+  },
+  {
+    "word": " this",
+    "start": 30.76,
+    "end": 31.12,
+    "probability": 0.99
+  },
+  {
+    "word": " calculation,",
+    "start": 31.12,
+    "end": 31.66,
+    "probability": 1.0
+  },
+  {
+    "word": " we",
+    "start": 32.14,
+    "end": 32.22,
+    "probability": 0.9
+  },
+  {
+    "word": " will",
+    "start": 32.22,
+    "end": 32.46,
+    "probability": 0.99
+  },
+  {
+    "word": " get",
+    "start": 32.46,
+    "end": 32.82,
+    "probability": 0.97
+  },
+  {
+    "word": " x",
+    "start": 32.82,
+    "end": 33.2,
+    "probability": 0.88
+  },
+  {
+    "word": " 2",
+    "start": 33.2,
+    "end": 33.44,
+    "probability": 0.92
+  },
+  {
+    "word": " as",
+    "start": 33.44,
+    "end": 34.2,
+    "probability": 0.98
+  },
+  {
+    "word": " 4",
+    "start": 34.2,
+    "end": 34.9,
+    "probability": 0.95
+  },
+  {
+    "word": " and",
+    "start": 34.9,
+    "end": 35.52,
+    "probability": 0.77
+  },
+  {
+    "word": " we",
+    "start": 35.52,
+    "end": 35.72,
+    "probability": 0.99
+  },
+  {
+    "word": " will",
+    "start": 35.72,
+    "end": 35.96,
+    "probability": 1.0
+  },
+  {
+    "word": " write",
+    "start": 35.96,
+    "end": 36.16,
+    "probability": 1.0
+  },
+  {
+    "word": " as",
+    "start": 36.16,
+    "end": 36.58,
+    "probability": 0.99
+  },
+  {
+    "word": " 4",
+    "start": 36.58,
+    "end": 36.96,
+    "probability": 0.99
+  },
+  {
+    "word": " minus",
+    "start": 36.96,
+    "end": 37.42,
+    "probability": 0.98
+  },
+  {
+    "word": " 1",
+    "start": 37.42,
+    "end": 38.3,
+    "probability": 0.99
+  },
+  {
+    "word": " whole",
+    "start": 38.3,
+    "end": 38.66,
+    "probability": 1.0
+  },
+  {
+    "word": " square",
+    "start": 38.66,
+    "end": 39.08,
+    "probability": 0.99
+  },
+  {
+    "word": " plus",
+    "start": 39.58,
+    "end": 39.88,
+    "probability": 0.85
+  },
+  {
+    "word": " y",
+    "start": 39.88,
+    "end": 40.56,
+    "probability": 0.76
+  },
+  {
+    "word": " 2",
+    "start": 40.56,
+    "end": 40.74,
+    "probability": 0.99
+  },
+  {
+    "word": " is",
+    "start": 40.74,
+    "end": 41.02,
+    "probability": 0.97
+  },
+  {
+    "word": " 6.",
+    "start": 41.02,
+    "end": 41.5,
+    "probability": 0.98
+  },
+  {
+    "word": " So,",
+    "start": 41.58,
+    "end": 41.86,
+    "probability": 0.98
+  },
+  {
+    "word": " we",
+    "start": 41.86,
+    "end": 41.9,
+    "probability": 0.99
+  },
+  {
+    "word": " will",
+    "start": 41.9,
+    "end": 42.14,
+    "probability": 0.99
+  },
+  {
+    "word": " write",
+    "start": 42.14,
+    "end": 42.36,
+    "probability": 1.0
+  },
+  {
+    "word": " as",
+    "start": 42.36,
+    "end": 42.66,
+    "probability": 0.99
+  },
+  {
+    "word": " 6",
+    "start": 42.66,
+    "end": 43.0,
+    "probability": 0.99
+  },
+  {
+    "word": " minus",
+    "start": 43.0,
+    "end": 43.44,
+    "probability": 0.98
+  },
+  {
+    "word": " 2",
+    "start": 43.44,
+    "end": 44.14,
+    "probability": 0.99
+  },
+  {
+    "word": " whole",
+    "start": 44.14,
+    "end": 44.42,
+    "probability": 0.99
+  },
+  {
+    "word": " square.",
+    "start": 44.42,
+    "end": 44.78,
+    "probability": 0.98
+  },
+  {
+    "word": " So,",
+    "start": 44.78,
+    "end": 45.28,
+    "probability": 0.7
+  },
+  {
+    "word": " d",
+    "start": 45.38,
+    "end": 45.56,
+    "probability": 0.49
+  },
+  {
+    "word": " comes",
+    "start": 45.56,
+    "end": 45.86,
+    "probability": 0.9
+  },
+  {
+    "word": " out",
+    "start": 45.86,
+    "end": 46.22,
+    "probability": 0.89
+  },
+  {
+    "word": " to",
+    "start": 46.22,
+    "end": 46.38,
+    "probability": 0.92
+  },
+  {
+    "word": " be",
+    "start": 46.38,
+    "end": 46.76,
+    "probability": 0.78
+  },
+  {
+    "word": " under",
+    "start": 46.76,
+    "end": 47.06,
+    "probability": 0.86
+  },
+  {
+    "word": " root",
+    "start": 47.06,
+    "end": 47.32,
+    "probability": 0.94
+  },
+  {
+    "word": " of",
+    "start": 47.32,
+    "end": 48.22,
+    "probability": 0.85
+  },
+  {
+    "word": " re",
+    "start": 48.22,
+    "end": 48.98,
+    "probability": 0.15
+  },
+  {
+    "word": " square",
+    "start": 48.98,
+    "end": 49.48,
+    "probability": 0.66
+  },
+  {
+    "word": " plus",
+    "start": 49.48,
+    "end": 50.2,
+    "probability": 0.84
+  },
+  {
+    "word": " 4",
+    "start": 50.2,
+    "end": 50.94,
+    "probability": 0.87
+  },
+  {
+    "word": " square,",
+    "start": 50.94,
+    "end": 51.7,
+    "probability": 0.94
+  },
+  {
+    "word": " which",
+    "start": 52.24,
+    "end": 52.38,
+    "probability": 0.99
+  },
+  {
+    "word": " will",
+    "start": 52.38,
+    "end": 52.6,
+    "probability": 0.96
+  },
+  {
+    "word": " be",
+    "start": 52.6,
+    "end": 52.8,
+    "probability": 0.98
+  },
+  {
+    "word": " equal",
+    "start": 52.8,
+    "end": 53.12,
+    "probability": 1.0
+  },
+  {
+    "word": " to",
+    "start": 53.12,
+    "end": 53.42,
+    "probability": 1.0
+  },
+  {
+    "word": " under",
+    "start": 53.42,
+    "end": 53.6,
+    "probability": 0.98
+  },
+  {
+    "word": " root",
+    "start": 53.6,
+    "end": 53.86,
+    "probability": 1.0
+  },
+  {
+    "word": " of",
+    "start": 53.86,
+    "end": 54.64,
+    "probability": 0.99
+  },
+  {
+    "word": " 9",
+    "start": 54.64,
+    "end": 55.1,
+    "probability": 0.97
+  },
+  {
+    "word": " plus",
+    "start": 55.1,
+    "end": 55.78,
+    "probability": 0.95
+  },
+  {
+    "word": " 16,",
+    "start": 55.78,
+    "end": 56.54,
+    "probability": 0.97
+  },
+  {
+    "word": " which",
+    "start": 56.92,
+    "end": 57.1,
+    "probability": 0.99
+  },
+  {
+    "word": " comes",
+    "start": 57.1,
+    "end": 57.42,
+    "probability": 0.99
+  },
+  {
+    "word": " out",
+    "start": 57.42,
+    "end": 57.76,
+    "probability": 0.99
+  },
+  {
+    "word": " to",
+    "start": 57.76,
+    "end": 57.92,
+    "probability": 0.99
+  },
+  {
+    "word": " be",
+    "start": 57.92,
+    "end": 58.26,
+    "probability": 0.98
+  },
+  {
+    "word": " under",
+    "start": 58.26,
+    "end": 58.5,
+    "probability": 1.0
+  },
+  {
+    "word": " root",
+    "start": 58.5,
+    "end": 58.78,
+    "probability": 0.99
+  },
+  {
+    "word": " 25.",
+    "start": 58.78,
+    "end": 59.44,
+    "probability": 0.75
+  },
+  {
+    "word": " So,",
+    "start": 60.02,
+    "end": 60.36,
+    "probability": 0.98
+  },
+  {
+    "word": " the",
+    "start": 60.38,
+    "end": 60.6,
+    "probability": 0.99
+  },
+  {
+    "word": " answer",
+    "start": 60.6,
+    "end": 60.8,
+    "probability": 1.0
+  },
+  {
+    "word": " will",
+    "start": 60.8,
+    "end": 61.06,
+    "probability": 0.99
+  },
+  {
+    "word": " be",
+    "start": 61.06,
+    "end": 61.3,
+    "probability": 1.0
+  },
+  {
+    "word": " d",
+    "start": 61.3,
+    "end": 61.52,
+    "probability": 0.93
+  },
+  {
+    "word": " is",
+    "start": 61.52,
+    "end": 61.82,
+    "probability": 0.94
+  },
+  {
+    "word": " equal",
+    "start": 61.82,
+    "end": 62.12,
+    "probability": 1.0
+  },
+  {
+    "word": " to",
+    "start": 62.12,
+    "end": 62.94,
+    "probability": 0.99
+  },
+  {
+    "word": " 5",
+    "start": 62.94,
+    "end": 63.58,
+    "probability": 0.96
+  },
+  {
+    "word": " units.",
+    "start": 63.58,
+    "end": 64.26,
+    "probability": 0.98
+  },
+  {
+    "word": " So,",
+    "start": 65.34,
+    "end": 65.48,
+    "probability": 0.81
+  },
+  {
+    "word": " option",
+    "start": 65.62,
+    "end": 65.78,
+    "probability": 0.94
+  },
+  {
+    "word": " number",
+    "start": 65.78,
+    "end": 66.28,
+    "probability": 0.98
+  },
+  {
+    "word": " c",
+    "start": 66.28,
+    "end": 66.78,
+    "probability": 0.51
+  },
+  {
+    "word": " will",
+    "start": 66.78,
+    "end": 67.06,
+    "probability": 0.99
+  },
+  {
+    "word": " be",
+    "start": 67.06,
+    "end": 67.44,
+    "probability": 1.0
+  },
+  {
+    "word": " the",
+    "start": 67.44,
+    "end": 67.64,
+    "probability": 0.96
+  },
+  {
+    "word": " answer.",
+    "start": 67.64,
+    "end": 68.4,
+    "probability": 1.0
+  },
+  {
+    "word": " Thank",
+    "start": 68.96,
+    "end": 69.6,
+    "probability": 0.98
+  },
+  {
+    "word": " you.",
+    "start": 69.6,
+    "end": 69.86,
+    "probability": 1.0
+  }
+]
