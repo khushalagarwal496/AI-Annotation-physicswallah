@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   Search,
   Filter,
@@ -24,11 +24,28 @@ import { Project, ProjectStatus } from '../types';
 
 export const MyProjectsPage: React.FC = () => {
   const { projects, deleteProject } = useProjects();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlStatus = searchParams.get('status') || 'all';
   const [searchQuery, setSearchQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState<string>('all');
+  const [statusFilter, setStatusFilter] = useState<string>(urlStatus);
   const [sortBy, setSortBy] = useState<'newest' | 'duration' | 'title'>('newest');
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const [selectedExportProject, setSelectedExportProject] = useState<Project | null>(null);
+
+  // Sync state if user clicks "Recent Exports" vs "My Projects" in sidebar
+  useEffect(() => {
+    const currentParam = searchParams.get('status') || 'all';
+    setStatusFilter(currentParam);
+  }, [searchParams]);
+
+  const handleStatusChange = (newStatus: string) => {
+    setStatusFilter(newStatus);
+    if (newStatus === 'all') {
+      setSearchParams({});
+    } else {
+      setSearchParams({ status: newStatus });
+    }
+  };
 
   // Filter & Search
   const filteredProjects = projects.filter((project) => {
@@ -123,7 +140,7 @@ export const MyProjectsPage: React.FC = () => {
                 <Filter className="w-3.5 h-3.5 text-brand-textSecondary" />
                 <select
                   value={statusFilter}
-                  onChange={(e) => setStatusFilter(e.target.value)}
+                  onChange={(e) => handleStatusChange(e.target.value)}
                   className="bg-brand-bg border border-brand-border text-brand-textPrimary rounded-pw-sm px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:border-brand-purple"
                 >
                   <option value="all">All Statuses ({projects.length})</option>

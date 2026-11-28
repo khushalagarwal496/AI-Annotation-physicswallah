@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
   PlusCircle,
@@ -22,10 +22,17 @@ interface SidebarProps {
 export const Sidebar: React.FC<SidebarProps> = ({ className = '', onCloseMobile }) => {
   const { projects } = useProjects();
   const { user } = useAuth();
+  const location = useLocation();
   const completedCount = projects.filter((p) => p.status === 'completed').length;
   const processingCount = projects.filter((p) => p.status === 'processing').length;
 
   const navItems = [
+    {
+      name: 'Teacher Profile',
+      to: '/profile',
+      icon: User,
+      badge: 'Verified'
+    },
     {
       name: 'Overview',
       to: '/dashboard',
@@ -46,12 +53,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ className = '', onCloseMobile 
       badge: projects.length.toString()
     },
     {
-      name: 'Teacher Profile',
-      to: '/profile',
-      icon: User,
-      badge: 'Verified'
-    },
-    {
       name: 'Recent Exports',
       to: '/projects?status=completed',
       icon: Download,
@@ -65,11 +66,27 @@ export const Sidebar: React.FC<SidebarProps> = ({ className = '', onCloseMobile 
     }
   ];
 
+  const isItemActive = (to: string) => {
+    if (to.includes('status=completed')) {
+      return location.pathname === '/projects' && location.search.includes('status=completed');
+    }
+    if (to === '/projects') {
+      return location.pathname === '/projects' && !location.search.includes('status=completed');
+    }
+    if (to === '/profile') {
+      return location.pathname === '/profile';
+    }
+    if (to === '/dashboard') {
+      return location.pathname === '/dashboard';
+    }
+    return location.pathname === to;
+  };
+
   return (
     <aside className={`w-64 bg-white border-r border-brand-border flex flex-col h-[calc(100vh-4.5rem)] sticky top-18 ${className}`}>
       {/* Teacher Profile Card */}
       <div className="p-4 border-b border-brand-border">
-        <NavLink
+        <Link
           to="/profile"
           onClick={onCloseMobile}
           className="flex items-center gap-3 p-2.5 rounded-pw bg-brand-lavender/60 hover:bg-purple-100 transition-colors group block"
@@ -100,7 +117,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ className = '', onCloseMobile 
               ID: {user?.id || 'PW-FAC-2026-084'}
             </p>
           </div>
-        </NavLink>
+        </Link>
       </div>
 
       {/* Nav Menu */}
@@ -111,44 +128,43 @@ export const Sidebar: React.FC<SidebarProps> = ({ className = '', onCloseMobile 
 
         {navItems.map((item) => {
           const Icon = item.icon;
+          const active = isItemActive(item.to);
           return (
-            <NavLink
+            <Link
               key={item.to}
               to={item.to}
               onClick={onCloseMobile}
-              className={({ isActive }) =>
-                `flex items-center justify-between px-3.5 py-2.5 rounded-pw text-sm font-semibold transition-all duration-150 ${
-                  isActive
-                    ? 'bg-brand-purple text-white shadow-soft-purple'
-                    : item.highlight
-                    ? 'bg-brand-lavender text-brand-purple hover:bg-purple-100'
-                    : 'text-brand-textSecondary hover:bg-brand-bg hover:text-brand-textPrimary'
-                }`
-              }
+              className={`flex items-center justify-between px-3.5 py-2.5 rounded-pw text-sm font-semibold transition-all duration-150 ${
+                active
+                  ? 'bg-brand-purple text-white shadow-soft-purple'
+                  : item.highlight
+                  ? 'bg-brand-lavender text-brand-purple hover:bg-purple-100'
+                  : 'text-brand-textSecondary hover:bg-brand-bg hover:text-brand-textPrimary'
+              }`}
             >
-              {({ isActive }) => (
-                <>
-                  <div className="flex items-center gap-3">
-                    <Icon className={`w-4 h-4 ${isActive ? 'text-white' : item.highlight ? 'text-brand-purple' : 'text-brand-textSecondary'}`} />
-                    <span>{item.name}</span>
-                  </div>
+              <div className="flex items-center gap-3">
+                <Icon
+                  className={`w-4 h-4 ${
+                    active ? 'text-white' : item.highlight ? 'text-brand-purple' : 'text-brand-textSecondary'
+                  }`}
+                />
+                <span>{item.name}</span>
+              </div>
 
-                  {item.badge && (
-                    <span
-                      className={`text-xs px-2 py-0.5 rounded-full font-bold ${
-                        isActive
-                          ? 'bg-white/20 text-white'
-                          : item.highlight
-                          ? 'bg-brand-yellow text-brand-textPrimary'
-                          : 'bg-brand-border text-brand-textSecondary'
-                      }`}
-                    >
-                      {item.badge}
-                    </span>
-                  )}
-                </>
+              {item.badge && (
+                <span
+                  className={`text-xs px-2 py-0.5 rounded-full font-bold ${
+                    active
+                      ? 'bg-white/20 text-white'
+                      : item.highlight
+                      ? 'bg-brand-yellow text-brand-textPrimary'
+                      : 'bg-brand-border text-brand-textSecondary'
+                  }`}
+                >
+                  {item.badge}
+                </span>
               )}
-            </NavLink>
+            </Link>
           );
         })}
       </nav>
@@ -173,12 +189,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ className = '', onCloseMobile 
           <p className="text-[11px] text-brand-textSecondary mb-2">
             Try our sample Physics & Maths test problems.
           </p>
-          <NavLink
+          <Link
             to="/create"
             className="text-xs font-bold text-brand-purple hover:text-brand-purpleHover inline-flex items-center gap-1"
           >
             Start with Preset <ChevronRight className="w-3 h-3" />
-          </NavLink>
+          </Link>
         </div>
       </div>
     </aside>
