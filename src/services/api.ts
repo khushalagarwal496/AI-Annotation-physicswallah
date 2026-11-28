@@ -124,6 +124,8 @@ export const ApiService = {
       subject: payload.subject || 'Mathematics',
       targetClass: payload.targetClass || 'Class 10',
       targetExam: payload.targetExam || 'Not Exam Specific',
+      voiceMode: payload.voiceMode || 'teacher',
+      aiVoiceSettings: payload.aiVoiceSettings,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       status: 'completed',

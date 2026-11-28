@@ -22,9 +22,11 @@ import { SearchableSelect } from '../components/common/SearchableSelect';
 import { TargetExamSelect, SPECIAL_EXAM_OPTIONS } from '../components/common/TargetExamSelect';
 import { UploadDropzone } from '../components/create/UploadDropzone';
 import { AudioUploader } from '../components/create/AudioUploader';
+import { VoiceModeSelector } from '../components/create/VoiceModeSelector';
+import { AIVoiceConfig } from '../components/create/AIVoiceConfig';
 import { SettingsStep } from '../components/create/SettingsStep';
 import { GenerationSummary } from '../components/create/GenerationSummary';
-import { ProjectSettings, Project } from '../types';
+import { ProjectSettings, Project, VoiceMode, AIVoiceSettings } from '../types';
 import { useProjects } from '../context/ProjectContext';
 
 const SUBJECT_OPTIONS = [
@@ -81,6 +83,15 @@ export const CreateVideoPage: React.FC = () => {
   const [customSubject, setCustomSubject] = useState('');
   const [targetExam, setTargetExam] = useState('JEE Main');
   const [customTargetExam, setCustomTargetExam] = useState('');
+
+  // Voice Narration Mode State
+  const [voiceMode, setVoiceMode] = useState<VoiceMode>('teacher');
+  const [aiVoiceSettings, setAiVoiceSettings] = useState<AIVoiceSettings>({
+    language: 'Hinglish',
+    voice: 'Male',
+    speed: 'Normal',
+    style: 'Exam-focused'
+  });
 
   // Video ID State
   const [videoId, setVideoId] = useState('');
@@ -250,7 +261,12 @@ export const CreateVideoPage: React.FC = () => {
 
   const steps = [
     { number: 1, title: 'Upload Question', icon: UploadCloud, subtitle: 'Image or PDF' },
-    { number: 2, title: 'Add Audio', icon: Mic, subtitle: 'Teacher Voice' },
+    {
+      number: 2,
+      title: voiceMode === 'ai' ? 'AI Voice Config' : 'Add Audio',
+      icon: voiceMode === 'ai' ? Sparkles : Mic,
+      subtitle: voiceMode === 'ai' ? 'Narration Settings' : 'Teacher Voice'
+    },
     { number: 3, title: 'Settings', icon: Settings, subtitle: 'Ink & Canvas' },
     { number: 4, title: 'Generate', icon: Sparkles, subtitle: 'AI Whiteboard' }
   ];
@@ -267,7 +283,7 @@ export const CreateVideoPage: React.FC = () => {
       setErrorMsg('Please upload a question image/PDF or pick a demo question to continue.');
       return;
     }
-    if (currentStep === 2 && !audioFile) {
+    if (currentStep === 2 && voiceMode === 'teacher' && !audioFile) {
       setErrorMsg('Please upload a teacher voice recording or select demo audio to continue.');
       return;
     }
@@ -284,8 +300,12 @@ export const CreateVideoPage: React.FC = () => {
       return;
     }
 
-    if (!questionFile || !audioFile) {
-      setErrorMsg('Both question image and teacher audio narration are required.');
+    if (voiceMode === 'teacher' && (!questionFile || !audioFile)) {
+      setErrorMsg('Both question image and teacher audio narration are required in Teacher Voice Mode.');
+      return;
+    }
+    if (voiceMode === 'ai' && !questionFile) {
+      setErrorMsg('Question image is required.');
       return;
     }
 
@@ -299,11 +319,13 @@ export const CreateVideoPage: React.FC = () => {
           title: trimmedTitle,
           subject: effectiveSubject,
           targetExam: effectiveTargetExam,
+          voiceMode,
+          aiVoiceSettings: voiceMode === 'ai' ? aiVoiceSettings : undefined,
           questionFile,
           questionFileUrl: questionPreview,
-          audioFile,
-          audioFileUrl: audioUrl,
-          audioDuration,
+          audioFile: voiceMode === 'teacher' ? audioFile : null,
+          audioFileUrl: voiceMode === 'teacher' ? audioUrl : undefined,
+          audioDuration: voiceMode === 'teacher' ? audioDuration : 35,
           settings
         },
         (stage, percent) => {
@@ -558,6 +580,17 @@ export const CreateVideoPage: React.FC = () => {
                 />
               </div>
             </div>
+
+            {/* Voice Narration Mode Selector */}
+            <div className="pt-4 mt-2 border-t border-brand-border">
+              <VoiceModeSelector
+                value={voiceMode}
+                onChange={(mode) => {
+                  setVoiceMode(mode);
+                  setErrorMsg(null);
+                }}
+              />
+            </div>
           </div>
 
           {/* Active Step Content (Preserves all input states when switching steps) */}
@@ -574,16 +607,55 @@ export const CreateVideoPage: React.FC = () => {
             )}
 
             {currentStep === 2 && (
-              <AudioUploader
-                selectedAudio={audioFile}
-                audioUrl={audioUrl}
-                duration={audioDuration}
-                onAudioSelect={(file, url, dur) => {
-                  setAudioFile(file);
-                  setAudioUrl(url);
-                  if (dur) setAudioDuration(dur);
-                }}
-              />
+              <div className="space-y-4">
+                {/* Voice Mode Quick Toggle Bar */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-pw bg-white border border-brand-border gap-2 shadow-xs">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-xs font-bold text-brand-textPrimary">Current Voice Mode:</span>
+                    <span
+                      className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                        voiceMode === 'teacher'
+                          ? 'bg-purple-100 text-brand-purple border border-purple-200'
+                          : 'bg-amber-100 text-amber-900 border border-amber-300'
+                      }`}
+                    >
+                      {voiceMode === 'teacher' ? '🎙️ Teacher Voice Mode (Original Narration)' : '✨ AI Voice Mode (Coming Soon)'}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setVoiceMode(voiceMode === 'teacher' ? 'ai' : 'teacher');
+                      setErrorMsg(null);
+                    }}
+                    className="text-xs font-bold text-brand-purple hover:underline self-start sm:self-auto inline-flex items-center gap-1"
+                  >
+                    <span>Switch to {voiceMode === 'teacher' ? 'AI Voice Mode' : 'Teacher Voice Mode'}</span> →
+                  </button>
+                </div>
+
+                {voiceMode === 'teacher' ? (
+                  <AudioUploader
+                    selectedAudio={audioFile}
+                    audioUrl={audioUrl}
+                    duration={audioDuration}
+                    onAudioSelect={(file, url, dur) => {
+                      setAudioFile(file);
+                      setAudioUrl(url);
+                      if (dur) setAudioDuration(dur);
+                    }}
+                  />
+                ) : (
+                  <AIVoiceConfig
+                    settings={aiVoiceSettings}
+                    onChange={(updated) => setAiVoiceSettings((prev) => ({ ...prev, ...updated }))}
+                    onSwitchToTeacherVoice={() => setVoiceMode('teacher')}
+                    subject={effectiveSubject}
+                    targetExam={effectiveTargetExam}
+                  />
+                )}
+              </div>
             )}
 
             {currentStep === 3 && (
@@ -597,13 +669,16 @@ export const CreateVideoPage: React.FC = () => {
               <GenerationSummary
                 questionFile={questionFile}
                 questionPreview={questionPreview}
-                audioFile={audioFile}
-                audioDuration={audioDuration}
+                audioFile={voiceMode === 'teacher' ? audioFile : null}
+                audioDuration={voiceMode === 'teacher' ? audioDuration : 35}
                 settings={settings}
                 title={trimmedTitle}
                 subject={effectiveSubject}
                 targetExam={effectiveTargetExam}
                 videoId={trimmedId}
+                voiceMode={voiceMode}
+                aiVoiceSettings={aiVoiceSettings}
+                onSwitchToTeacherVoice={() => setVoiceMode('teacher')}
                 onGenerate={handleGenerate}
                 isGenerating={isGenerating}
                 generationStage={generationStage}

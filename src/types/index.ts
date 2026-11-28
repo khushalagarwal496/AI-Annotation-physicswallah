@@ -6,6 +6,19 @@ export type AnnotationSpeed = 'auto' | 'normal' | 'fast';
 export type VideoResolution = '720p' | '1080p';
 export type VideoFormat = '16:9' | '4:3' | '9:16';
 
+export type VoiceMode = 'teacher' | 'ai';
+export type AIVoiceLanguage = 'Hindi' | 'English' | 'Hinglish';
+export type AIVoiceGender = 'Male' | 'Female';
+export type AIVoiceSpeed = 'Slow' | 'Normal' | 'Fast';
+export type AIVoiceStyle = 'Simple' | 'Detailed' | 'Exam-focused';
+
+export interface AIVoiceSettings {
+  language: AIVoiceLanguage;
+  voice: AIVoiceGender;
+  speed: AIVoiceSpeed;
+  style: AIVoiceStyle;
+}
+
 export interface HandwritingStroke {
   id: string;
   points: [number, number][];
@@ -54,6 +67,8 @@ export interface Project {
   subject: string;
   targetClass?: string;
   targetExam?: string;
+  voiceMode?: VoiceMode;
+  aiVoiceSettings?: AIVoiceSettings;
   createdAt: string;
   updatedAt: string;
   status: ProjectStatus;
@@ -79,6 +94,8 @@ export interface CreateProjectPayload {
   subject: string;
   targetClass?: string;
   targetExam?: string;
+  voiceMode?: VoiceMode;
+  aiVoiceSettings?: AIVoiceSettings;
   questionFile: File | null;
   questionFileUrl?: string;
   audioFile: File | null;

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ProjectSettings } from '../../types';
+import { ProjectSettings, VoiceMode, AIVoiceSettings } from '../../types';
 import {
   FileImage,
   Music,
@@ -26,6 +26,9 @@ interface GenerationSummaryProps {
   subject: string;
   targetExam?: string;
   videoId?: string;
+  voiceMode?: VoiceMode;
+  aiVoiceSettings?: AIVoiceSettings;
+  onSwitchToTeacherVoice?: () => void;
   onGenerate: () => void;
   isGenerating: boolean;
   generationStage: string;
@@ -42,12 +45,15 @@ export const GenerationSummary: React.FC<GenerationSummaryProps> = ({
   subject,
   targetExam,
   videoId,
+  voiceMode = 'teacher',
+  aiVoiceSettings,
+  onSwitchToTeacherVoice,
   onGenerate,
   isGenerating,
   generationStage,
   generationPercent
 }) => {
-  const isReady = !!questionFile && !!audioFile;
+  const isReady = voiceMode === 'ai' ? !!questionFile : (!!questionFile && !!audioFile);
   const [copiedId, setCopiedId] = useState(false);
 
   const handleCopyId = async () => {
@@ -171,27 +177,54 @@ export const GenerationSummary: React.FC<GenerationSummaryProps> = ({
               )}
             </div>
 
-            {/* Audio file row */}
-            <div className="flex items-center justify-between p-3 rounded-pw-sm bg-brand-bg border border-brand-border">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded bg-yellow-100 text-brand-textPrimary flex items-center justify-center flex-shrink-0">
-                  <Music className="w-5 h-5 text-brand-purple" />
+            {/* Audio / Voice mode row */}
+            {voiceMode === 'ai' ? (
+              <div className="p-3.5 rounded-pw-sm bg-amber-50/70 border border-amber-200 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-bold text-amber-900 bg-amber-200/90 px-2 py-0.5 rounded-full border border-amber-300">
+                    AI Voice Generation — Coming Soon
+                  </span>
+                  <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    Ready (No Audio Needed)
+                  </span>
                 </div>
-                <div className="min-w-0">
-                  <p className="text-xs font-bold text-brand-textPrimary truncate">
-                    {audioFile ? audioFile.name : 'No audio voice recorded'}
-                  </p>
-                  <p className="text-[11px] text-brand-textSecondary">
-                    Duration: ~{audioDuration}s • Teacher Voice
-                  </p>
+
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded bg-amber-100 text-amber-800 flex items-center justify-center flex-shrink-0">
+                    <Sparkles className="w-5 h-5 text-amber-600" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-amber-950">
+                      AI Voice Mode: {aiVoiceSettings?.language || 'Hinglish'} • {aiVoiceSettings?.voice || 'Male'}
+                    </p>
+                    <p className="text-[11px] text-amber-800">
+                      Speed: {aiVoiceSettings?.speed || 'Normal'} • Style: {aiVoiceSettings?.style || 'Exam-focused'}
+                    </p>
+                  </div>
                 </div>
               </div>
-              {audioFile && (
-                <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                  Synced
-                </span>
-              )}
-            </div>
+            ) : (
+              <div className="flex items-center justify-between p-3 rounded-pw-sm bg-brand-bg border border-brand-border">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-9 h-9 rounded bg-yellow-100 text-brand-textPrimary flex items-center justify-center flex-shrink-0">
+                    <Music className="w-5 h-5 text-brand-purple" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-brand-textPrimary truncate">
+                      {audioFile ? audioFile.name : 'No audio voice recorded'}
+                    </p>
+                    <p className="text-[11px] text-brand-textSecondary">
+                      Duration: ~{audioDuration}s • Teacher Voice Mode (Original Narration)
+                    </p>
+                  </div>
+                </div>
+                {audioFile && (
+                  <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    Synced
+                  </span>
+                )}
+              </div>
+            )}
           </div>
         </div>
 
@@ -288,28 +321,64 @@ export const GenerationSummary: React.FC<GenerationSummaryProps> = ({
       )}
 
       {/* CTA Button */}
-      <div className="bg-brand-lavender/60 border border-purple-200 rounded-pw p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div>
-          <h4 className="font-heading font-bold text-base text-brand-textPrimary">
-            Ready to Synthesize Video?
-          </h4>
-          <p className="text-xs text-brand-textSecondary">
-            Our AI will match every spoken word with real digital whiteboard handwriting.
-          </p>
-        </div>
+      {voiceMode === 'ai' ? (
+        <div className="bg-amber-50/90 border border-amber-300 rounded-pw p-6 space-y-4 shadow-xs">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-amber-900 bg-amber-200 px-2.5 py-0.5 rounded-full border border-amber-300">
+                  AI Voice Generation — Coming Soon
+                </span>
+                <span className="text-xs font-semibold text-amber-800">
+                  Multimodal TTS integration in progress
+                </span>
+              </div>
+              <h4 className="font-heading font-bold text-base text-amber-950">
+                AI Voice Generation is Currently in Preview Mode
+              </h4>
+              <p className="text-xs text-amber-900/90 max-w-xl leading-relaxed">
+                Actual AI narration generation is not connected yet. As per platform guidelines, no fake audio will be generated or pretended. You can review your settings, or switch to <strong>Teacher Voice Mode</strong> to synthesize your video with your authentic narration today!
+              </p>
+            </div>
 
-        <PrimaryButton
-          size="lg"
-          variant="primary"
-          onClick={onGenerate}
-          disabled={!isReady || isGenerating}
-          isLoading={isGenerating}
-          icon={<Sparkles className="w-5 h-5 text-brand-yellow" />}
-          className="w-full sm:w-auto min-w-[240px]"
-        >
-          {isGenerating ? 'Synthesizing...' : 'Generate Teaching Video'}
-        </PrimaryButton>
-      </div>
+            <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto flex-shrink-0">
+              {onSwitchToTeacherVoice && (
+                <button
+                  type="button"
+                  onClick={onSwitchToTeacherVoice}
+                  className="px-4 py-2.5 rounded-pw-sm bg-brand-purple text-white font-bold text-xs hover:bg-brand-purpleHover transition-colors shadow-sm flex items-center justify-center gap-1.5"
+                >
+                  <span>Switch to Teacher Voice Mode</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="bg-brand-lavender/60 border border-purple-200 rounded-pw p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <h4 className="font-heading font-bold text-base text-brand-textPrimary">
+              Ready to Synthesize Video?
+            </h4>
+            <p className="text-xs text-brand-textSecondary">
+              Our AI will match every spoken word with real digital whiteboard handwriting.
+            </p>
+          </div>
+
+          <PrimaryButton
+            size="lg"
+            variant="primary"
+            onClick={onGenerate}
+            disabled={!isReady || isGenerating}
+            isLoading={isGenerating}
+            icon={<Sparkles className="w-5 h-5 text-brand-yellow" />}
+            className="w-full sm:w-auto min-w-[240px]"
+          >
+            {isGenerating ? 'Synthesizing...' : 'Generate Teaching Video'}
+          </PrimaryButton>
+        </div>
+      )}
     </div>
   );
 };
