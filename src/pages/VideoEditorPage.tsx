@@ -231,14 +231,29 @@ export const VideoEditorPage: React.FC = () => {
             </button>
 
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <h1 className="font-heading font-extrabold text-base sm:text-lg text-brand-textPrimary truncate">
                   {project.title}
                 </h1>
+                <span className="text-[11px] font-mono font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded border border-slate-200">
+                  ID: {project.id}
+                </span>
                 <StatusBadge status={project.status} />
               </div>
-              <p className="text-xs text-brand-textSecondary truncate">
-                {project.subject} • {project.questionFileName} • Audio: {project.audioFileName}
+              <p className="text-xs text-brand-textSecondary truncate mt-0.5 flex items-center gap-1.5">
+                <span className="font-semibold text-brand-purple">{project.subject}</span>
+                {project.targetExam && project.targetExam !== 'Not Exam Specific' && (
+                  <>
+                    <span>•</span>
+                    <span className="font-semibold text-amber-700 bg-amber-50 px-1.5 py-0.2 rounded border border-amber-200">
+                      {project.targetExam}
+                    </span>
+                  </>
+                )}
+                <span>•</span>
+                <span>{project.questionFileName}</span>
+                <span>•</span>
+                <span>Audio: {project.audioFileName}</span>
               </p>
             </div>
           </div>

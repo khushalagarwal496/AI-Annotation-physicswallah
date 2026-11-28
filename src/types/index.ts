@@ -52,6 +52,8 @@ export interface Project {
   id: string;
   title: string;
   subject: string;
+  targetClass?: string;
+  targetExam?: string;
   createdAt: string;
   updatedAt: string;
   status: ProjectStatus;
@@ -72,8 +74,11 @@ export interface Project {
 }
 
 export interface CreateProjectPayload {
+  id?: string;
   title: string;
   subject: string;
+  targetClass?: string;
+  targetExam?: string;
   questionFile: File | null;
   questionFileUrl?: string;
   audioFile: File | null;

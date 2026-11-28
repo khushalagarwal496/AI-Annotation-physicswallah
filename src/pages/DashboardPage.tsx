@@ -239,15 +239,32 @@ export const DashboardPage: React.FC = () => {
                             <Video className="w-5 h-5" />
                           </div>
                           <div className="min-w-0">
-                            <Link
-                              to={`/editor/${project.id}`}
-                              className="font-heading font-bold text-brand-textPrimary hover:text-brand-purple transition-colors block truncate max-w-xs sm:max-w-md"
-                            >
-                              {project.title}
-                            </Link>
-                            <span className="text-xs text-brand-textSecondary block">
-                              {project.subject} • {project.questionFileName}
-                            </span>
+                            <div className="flex items-center gap-2">
+                              <Link
+                                to={`/editor/${project.id}`}
+                                className="font-heading font-bold text-brand-textPrimary hover:text-brand-purple transition-colors block truncate max-w-xs sm:max-w-md"
+                              >
+                                {project.title}
+                              </Link>
+                              <span className="text-[10px] font-mono font-bold bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-200 flex-shrink-0">
+                                {project.id}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-1.5 text-xs text-brand-textSecondary mt-0.5 flex-wrap">
+                              <span className="font-semibold text-brand-purple bg-purple-50 px-1.5 py-0.5 rounded text-[11px]">
+                                {project.subject}
+                              </span>
+                              {project.targetExam && project.targetExam !== 'Not Exam Specific' && (
+                                <>
+                                  <span>•</span>
+                                  <span className="font-semibold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded text-[11px] border border-amber-200">
+                                    {project.targetExam}
+                                  </span>
+                                </>
+                              )}
+                              <span>•</span>
+                              <span className="truncate">{project.questionFileName}</span>
+                            </div>
                           </div>
                         </div>
                       </td>

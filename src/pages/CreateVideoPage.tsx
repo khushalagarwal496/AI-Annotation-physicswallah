@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   UploadCloud,
@@ -9,26 +9,93 @@ import {
   ChevronRight,
   Check,
   CheckCircle2,
-  AlertCircle
+  AlertCircle,
+  Copy,
+  RefreshCw,
+  Hash,
+  BookOpen,
+  GraduationCap
 } from 'lucide-react';
 import { Navbar } from '../components/common/Navbar';
 import { PrimaryButton } from '../components/common/PrimaryButton';
+import { SearchableSelect } from '../components/common/SearchableSelect';
+import { TargetExamSelect, SPECIAL_EXAM_OPTIONS } from '../components/common/TargetExamSelect';
 import { UploadDropzone } from '../components/create/UploadDropzone';
 import { AudioUploader } from '../components/create/AudioUploader';
 import { SettingsStep } from '../components/create/SettingsStep';
 import { GenerationSummary } from '../components/create/GenerationSummary';
-import { ProjectSettings } from '../types';
+import { ProjectSettings, Project } from '../types';
 import { useProjects } from '../context/ProjectContext';
+
+const SUBJECT_OPTIONS = [
+  'Mathematics',
+  'Physics',
+  'Chemistry',
+  'Biology',
+  'Other'
+];
+
+const getSubjectCode = (subj: string): string => {
+  switch (subj.trim().toLowerCase()) {
+    case 'mathematics':
+      return 'MATH';
+    case 'physics':
+      return 'PHY';
+    case 'chemistry':
+      return 'CHEM';
+    case 'biology':
+      return 'BIO';
+    default:
+      return 'GEN';
+  }
+};
+
+const generateNextUniqueId = (subj: string, existingProjects: Project[]): string => {
+  const code = getSubjectCode(subj);
+  const existingUpperIds = new Set(existingProjects.map((p) => p.id.toUpperCase()));
+
+  for (let i = 1; i <= 999; i++) {
+    const candidate = `PW-${code}-${String(i).padStart(3, '0')}`;
+    if (!existingUpperIds.has(candidate)) {
+      return candidate;
+    }
+  }
+
+  const year = new Date().getFullYear();
+  let candidate = `VID-${year}-${String(Math.floor(Math.random() * 9000) + 1000)}`;
+  while (existingUpperIds.has(candidate)) {
+    candidate = `VID-${year}-${String(Math.floor(Math.random() * 9000) + 1000)}`;
+  }
+  return candidate;
+};
 
 export const CreateVideoPage: React.FC = () => {
   const navigate = useNavigate();
-  const { createProject } = useProjects();
+  const { projects, createProject } = useProjects();
 
   const [currentStep, setCurrentStep] = useState<number>(1);
 
-  // Form State
+  // Form State (preserved across steps 1-4)
   const [title, setTitle] = useState('Distance Between Two Points A(1, 2) and (4, 6)');
-  const [subject, setSubject] = useState('Mathematics • Coordinate Geometry (Class 10)');
+  const [subject, setSubject] = useState('Mathematics');
+  const [customSubject, setCustomSubject] = useState('');
+  const [targetExam, setTargetExam] = useState('JEE Main');
+  const [customTargetExam, setCustomTargetExam] = useState('');
+
+  // Video ID State
+  const [videoId, setVideoId] = useState('');
+  const [isIdManuallyEdited, setIsIdManuallyEdited] = useState(false);
+  const [copiedVideoId, setCopiedVideoId] = useState(false);
+
+  // Field Touched State for Validation
+  const [touched, setTouched] = useState({
+    title: false,
+    videoId: false,
+    subject: false,
+    targetExam: false
+  });
+
+  // Media Inputs
   const [questionFile, setQuestionFile] = useState<File | null>(null);
   const [questionPreview, setQuestionPreview] = useState<string | undefined>();
   const [audioFile, setAudioFile] = useState<File | null>(null);
@@ -50,6 +117,137 @@ export const CreateVideoPage: React.FC = () => {
   const [generationPercent, setGenerationPercent] = useState(0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  // Initialize Video ID on mount or when projects load
+  useEffect(() => {
+    if (!videoId && projects) {
+      const generated = generateNextUniqueId(subject, projects);
+      setVideoId(generated);
+    }
+  }, [projects]);
+
+  // Handle Subject Change: update suggested ID only if teacher hasn't manually customized it
+  const handleSubjectChange = (newSubject: string) => {
+    setSubject(newSubject);
+    setTouched((prev) => ({ ...prev, subject: true }));
+
+    // Do NOT silently overwrite manually entered ID!
+    if (!isIdManuallyEdited) {
+      const nextId = generateNextUniqueId(newSubject, projects);
+      setVideoId(nextId);
+    }
+  };
+
+  // Explicit Regenerate Unique Video ID button handler
+  const handleRegenerateId = () => {
+    const freshId = generateNextUniqueId(subject, projects);
+    setVideoId(freshId);
+    setIsIdManuallyEdited(false);
+    setTouched((prev) => ({ ...prev, videoId: true }));
+  };
+
+  // Copy Video ID to Clipboard
+  const handleCopyId = async () => {
+    if (!videoId.trim()) return;
+    try {
+      await navigator.clipboard.writeText(videoId.trim());
+      setCopiedVideoId(true);
+      setTimeout(() => setCopiedVideoId(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy Video ID', err);
+    }
+  };
+
+  // Effective values
+  const effectiveSubject = subject === 'Other' ? customSubject.trim() : subject;
+  const effectiveTargetExam =
+    targetExam === SPECIAL_EXAM_OPTIONS.OTHER ? customTargetExam.trim() : targetExam;
+
+  // Validation Rules
+  const TITLE_MIN = 3;
+  const TITLE_MAX = 120;
+  const trimmedTitle = title.trim();
+  const trimmedId = videoId.trim().toUpperCase();
+
+  const isTitleValid = trimmedTitle.length >= TITLE_MIN && title.length <= TITLE_MAX;
+  const isIdFormatValid = /^[A-Z0-9_-]{3,32}$/i.test(trimmedId);
+  const isDuplicateId = projects.some((p) => p.id.toUpperCase() === trimmedId);
+  const isIdValid = trimmedId.length >= 3 && isIdFormatValid && !isDuplicateId;
+  const isSubjectValid = subject === 'Other' ? !!customSubject.trim() : !!subject;
+  const isTargetExamValid =
+    targetExam === SPECIAL_EXAM_OPTIONS.OTHER ? !!customTargetExam.trim() : !!targetExam;
+
+  // Derived Error Messages
+  const titleError =
+    touched.title || errorMsg
+      ? !trimmedTitle
+        ? 'Video Title is required.'
+        : trimmedTitle.length < TITLE_MIN
+        ? `Title must be at least ${TITLE_MIN} characters.`
+        : title.length > TITLE_MAX
+        ? `Title cannot exceed ${TITLE_MAX} characters.`
+        : undefined
+      : undefined;
+
+  const videoIdError =
+    touched.videoId || errorMsg
+      ? !trimmedId
+        ? 'Video ID is required.'
+        : !isIdFormatValid
+        ? 'Video ID must be 3-32 characters (letters, numbers, hyphens, underscores).'
+        : isDuplicateId
+        ? `Video ID "${trimmedId}" is already taken. Please choose a unique ID or click Auto-Generate.`
+        : undefined
+      : undefined;
+
+  const subjectError =
+    touched.subject || errorMsg
+      ? !subject
+        ? 'Subject is required.'
+        : subject === 'Other' && !customSubject.trim()
+        ? 'Please specify custom subject.'
+        : undefined
+      : undefined;
+
+  const targetExamError =
+    touched.targetExam || errorMsg
+      ? !targetExam
+        ? 'Target Exam is required.'
+        : targetExam === SPECIAL_EXAM_OPTIONS.OTHER && !customTargetExam.trim()
+        ? 'Please specify custom exam name.'
+        : undefined
+      : undefined;
+
+  const validateMetadata = (): boolean => {
+    setTouched({
+      title: true,
+      videoId: true,
+      subject: true,
+      targetExam: true
+    });
+
+    if (!isTitleValid) {
+      setErrorMsg('Please enter a valid Video Title (3-120 characters).');
+      return false;
+    }
+    if (!isIdValid) {
+      if (isDuplicateId) {
+        setErrorMsg(`Video ID "${trimmedId}" already exists. Please choose a unique ID or click Auto-Generate.`);
+      } else {
+        setErrorMsg('Please enter a valid unique Video ID (e.g. PW-MATH-001 or VID-2026-0001).');
+      }
+      return false;
+    }
+    if (!isSubjectValid) {
+      setErrorMsg('Please select or specify a Subject.');
+      return false;
+    }
+    if (!isTargetExamValid) {
+      setErrorMsg('Please select or specify a Target Exam.');
+      return false;
+    }
+    return true;
+  };
+
   const steps = [
     { number: 1, title: 'Upload Question', icon: UploadCloud, subtitle: 'Image or PDF' },
     { number: 2, title: 'Add Audio', icon: Mic, subtitle: 'Teacher Voice' },
@@ -59,6 +257,12 @@ export const CreateVideoPage: React.FC = () => {
 
   const handleNext = () => {
     setErrorMsg(null);
+
+    // Validate metadata fields
+    if (!validateMetadata()) {
+      return;
+    }
+
     if (currentStep === 1 && !questionFile) {
       setErrorMsg('Please upload a question image/PDF or pick a demo question to continue.');
       return;
@@ -76,6 +280,10 @@ export const CreateVideoPage: React.FC = () => {
   };
 
   const handleGenerate = async () => {
+    if (!validateMetadata()) {
+      return;
+    }
+
     if (!questionFile || !audioFile) {
       setErrorMsg('Both question image and teacher audio narration are required.');
       return;
@@ -87,8 +295,10 @@ export const CreateVideoPage: React.FC = () => {
 
       const newProject = await createProject(
         {
-          title,
-          subject,
+          id: trimmedId,
+          title: trimmedTitle,
+          subject: effectiveSubject,
+          targetExam: effectiveTargetExam,
           questionFile,
           questionFileUrl: questionPreview,
           audioFile,
@@ -133,7 +343,7 @@ export const CreateVideoPage: React.FC = () => {
         {/* Step Progress Bar */}
         <div className="bg-white p-4 sm:p-5 rounded-pw border border-brand-border shadow-card">
           <div className="grid grid-cols-4 gap-2 sm:gap-4 relative">
-            {steps.map((step, idx) => {
+            {steps.map((step) => {
               const Icon = step.icon;
               const isCompleted = currentStep > step.number;
               const isCurrent = currentStep === step.number;
@@ -180,36 +390,177 @@ export const CreateVideoPage: React.FC = () => {
 
         {/* Form Container */}
         <div className="bg-white rounded-pw border border-brand-border shadow-card p-6 sm:p-8 space-y-6">
-          {/* Metadata Inputs (Title & Subject) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-6 border-b border-brand-border">
-            <div>
-              <label className="block text-xs font-bold text-brand-textPrimary mb-1">
-                Video Title / Problem Statement
-              </label>
-              <input
-                type="text"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="e.g. JEE Kinematics - Projectile Motion Problem 1"
-                className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-pw-sm border border-brand-border focus:border-brand-purple focus:ring-1 focus:ring-brand-purple focus:outline-none"
-              />
-            </div>
+          {/* Metadata Section: Video Title, Video ID, Subject, Target Class */}
+          <div className="pb-6 border-b border-brand-border space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {/* Left Column: 1. Video Title & 2. Video ID directly below */}
+              <div className="space-y-4">
+                {/* 1. Video Title */}
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="block text-xs font-bold text-brand-textPrimary">
+                      Video Title / Problem Statement <span className="text-rose-500">*</span>
+                    </label>
+                    <span
+                      className={`text-[11px] font-mono ${
+                        title.length > TITLE_MAX
+                          ? 'text-rose-600 font-bold'
+                          : title.length >= TITLE_MIN
+                          ? 'text-emerald-600'
+                          : 'text-slate-400'
+                      }`}
+                    >
+                      {title.length}/{TITLE_MAX}
+                    </span>
+                  </div>
+                  <input
+                    type="text"
+                    value={title}
+                    maxLength={TITLE_MAX}
+                    onChange={(e) => {
+                      setTitle(e.target.value);
+                      setTouched((prev) => ({ ...prev, title: true }));
+                    }}
+                    onBlur={() => setTouched((prev) => ({ ...prev, title: true }))}
+                    placeholder="e.g. JEE Kinematics - Projectile Motion Problem 1"
+                    className={`w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-pw-sm border transition-colors focus:outline-none ${
+                      titleError
+                        ? 'border-rose-400 focus:border-rose-500 focus:ring-1 focus:ring-rose-400'
+                        : 'border-brand-border focus:border-brand-purple focus:ring-1 focus:ring-brand-purple'
+                    }`}
+                  />
+                  {titleError ? (
+                    <p className="text-[11px] text-rose-600 font-medium mt-1">{titleError}</p>
+                  ) : (
+                    <p className="text-[11px] text-brand-textSecondary mt-1">
+                      Descriptive title shown to students on whiteboards and search.
+                    </p>
+                  )}
+                </div>
 
-            <div>
-              <label className="block text-xs font-bold text-brand-textPrimary mb-1">
-                Subject & Target Class
-              </label>
-              <input
-                type="text"
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                placeholder="e.g. Physics • Class 11 JEE / NEET"
-                className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-pw-sm border border-brand-border focus:border-brand-purple focus:ring-1 focus:ring-brand-purple focus:outline-none"
-              />
+                {/* 2. Video ID (Separate field below Video Title) */}
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="block text-xs font-bold text-brand-textPrimary flex items-center gap-1.5">
+                      <Hash className="w-3.5 h-3.5 text-brand-purple" />
+                      <span>Video ID</span>
+                      <span className="text-rose-500">*</span>
+                    </label>
+
+                    <div className="flex items-center gap-2">
+                      {/* Copy Button */}
+                      <button
+                        type="button"
+                        onClick={handleCopyId}
+                        disabled={!trimmedId}
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-purple hover:text-brand-purple/80 hover:bg-brand-lavender px-2 py-0.5 rounded transition-colors"
+                        title="Copy Video ID"
+                      >
+                        {copiedVideoId ? (
+                          <>
+                            <Check className="w-3 h-3 text-emerald-600" />
+                            <span className="text-emerald-600 font-bold">Copied!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3 h-3" />
+                            <span>Copy ID</span>
+                          </>
+                        )}
+                      </button>
+
+                      {/* Auto-Generate Button */}
+                      <button
+                        type="button"
+                        onClick={handleRegenerateId}
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 hover:text-brand-purple hover:bg-slate-100 px-2 py-0.5 rounded transition-colors"
+                        title="Generate a fresh unique Video ID"
+                      >
+                        <RefreshCw className="w-3 h-3" />
+                        <span>Auto-Generate</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="relative">
+                    <input
+                      type="text"
+                      value={videoId}
+                      onChange={(e) => {
+                        setVideoId(e.target.value.toUpperCase());
+                        setIsIdManuallyEdited(true); // User manually customized ID
+                        setTouched((prev) => ({ ...prev, videoId: true }));
+                      }}
+                      onBlur={() => setTouched((prev) => ({ ...prev, videoId: true }))}
+                      placeholder="e.g. PW-MATH-001 or VID-2026-0001"
+                      className={`w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-pw-sm border font-mono tracking-wide uppercase transition-colors focus:outline-none ${
+                        videoIdError
+                          ? 'border-rose-400 focus:border-rose-500 focus:ring-1 focus:ring-rose-400 bg-rose-50/20'
+                          : isIdValid
+                          ? 'border-emerald-300 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-400'
+                          : 'border-brand-border focus:border-brand-purple focus:ring-1 focus:ring-brand-purple'
+                      }`}
+                    />
+                  </div>
+
+                  {videoIdError ? (
+                    <p className="text-[11px] text-rose-600 font-medium mt-1">{videoIdError}</p>
+                  ) : isIdValid ? (
+                    <div className="flex items-center gap-1.5 text-[11px] text-emerald-600 font-medium mt-1">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span>Unique ID verified ({isIdManuallyEdited ? 'Custom' : 'Auto-generated'})</span>
+                    </div>
+                  ) : (
+                    <p className="text-[11px] text-brand-textSecondary mt-1">
+                      Format: PW-MATH-001 or VID-2026-0001 (must be unique).
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {/* Right Column: 3. Subject & 4. Target Exam */}
+              <div className="space-y-4">
+                {/* 3. Subject Searchable Dropdown */}
+                <SearchableSelect
+                  label="Subject"
+                  required
+                  options={SUBJECT_OPTIONS}
+                  value={subject}
+                  onChange={handleSubjectChange}
+                  placeholder="Select subject..."
+                  allowOther
+                  otherValue={customSubject}
+                  onOtherChange={(val) => {
+                    setCustomSubject(val);
+                    setTouched((prev) => ({ ...prev, subject: true }));
+                  }}
+                  otherPlaceholder="Specify subject (e.g., Computer Science)..."
+                  error={subjectError}
+                  helperText="Choose the educational discipline for accurate AI notation style."
+                />
+
+                {/* 4. Target Exam Categorized Dropdown */}
+                <TargetExamSelect
+                  label="Target Exam"
+                  required
+                  value={targetExam}
+                  onChange={(val) => {
+                    setTargetExam(val);
+                    setTouched((prev) => ({ ...prev, targetExam: true }));
+                  }}
+                  customExamValue={customTargetExam}
+                  onCustomExamChange={(val) => {
+                    setCustomTargetExam(val);
+                    setTouched((prev) => ({ ...prev, targetExam: true }));
+                  }}
+                  error={targetExamError}
+                  helperText="Competitive entrance exam or curriculum."
+                />
+              </div>
             </div>
           </div>
 
-          {/* Active Step Content */}
+          {/* Active Step Content (Preserves all input states when switching steps) */}
           <div className="py-2">
             {currentStep === 1 && (
               <UploadDropzone
@@ -249,8 +600,10 @@ export const CreateVideoPage: React.FC = () => {
                 audioFile={audioFile}
                 audioDuration={audioDuration}
                 settings={settings}
-                title={title}
-                subject={subject}
+                title={trimmedTitle}
+                subject={effectiveSubject}
+                targetExam={effectiveTargetExam}
+                videoId={trimmedId}
                 onGenerate={handleGenerate}
                 isGenerating={isGenerating}
                 generationStage={generationStage}
@@ -261,7 +614,7 @@ export const CreateVideoPage: React.FC = () => {
 
           {/* Error Message */}
           {errorMsg && (
-            <div className="flex items-center gap-2 p-3 rounded-pw-sm bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700">
+            <div className="flex items-center gap-2 p-3 rounded-pw-sm bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700 animate-in fade-in duration-200">
               <AlertCircle className="w-4 h-4 flex-shrink-0" />
               <span>{errorMsg}</span>
             </div>

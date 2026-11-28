@@ -1,6 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ProjectSettings } from '../../types';
-import { FileImage, Music, Settings, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
+import {
+  FileImage,
+  Music,
+  Settings,
+  Sparkles,
+  CheckCircle2,
+  ArrowRight,
+  Hash,
+  Copy,
+  Check,
+  BookOpen,
+  GraduationCap,
+  Award
+} from 'lucide-react';
 import { PrimaryButton } from '../common/PrimaryButton';
 
 interface GenerationSummaryProps {
@@ -11,6 +24,8 @@ interface GenerationSummaryProps {
   settings: ProjectSettings;
   title: string;
   subject: string;
+  targetExam?: string;
+  videoId?: string;
   onGenerate: () => void;
   isGenerating: boolean;
   generationStage: string;
@@ -25,22 +40,105 @@ export const GenerationSummary: React.FC<GenerationSummaryProps> = ({
   settings,
   title,
   subject,
+  targetExam,
+  videoId,
   onGenerate,
   isGenerating,
   generationStage,
   generationPercent
 }) => {
   const isReady = !!questionFile && !!audioFile;
+  const [copiedId, setCopiedId] = useState(false);
+
+  const handleCopyId = async () => {
+    if (!videoId) return;
+    try {
+      await navigator.clipboard.writeText(videoId);
+      setCopiedId(true);
+      setTimeout(() => setCopiedId(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy ID', err);
+    }
+  };
 
   return (
     <div className="space-y-6">
-      {/* Overview Cards */}
+      {/* Video Identity & Metadata Overview Card */}
+      <div className="bg-white border border-brand-border rounded-pw p-5 shadow-card space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-border pb-3">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-pw-sm bg-brand-lavender text-brand-purple flex items-center justify-center">
+              <Sparkles className="w-4 h-4 text-brand-yellow" />
+            </div>
+            <div>
+              <h4 className="font-heading font-bold text-sm text-brand-textPrimary">
+                Video Specification & Identity
+              </h4>
+              <p className="text-xs text-brand-textSecondary">
+                Verified teaching lesson information
+              </p>
+            </div>
+          </div>
+
+          {videoId && (
+            <div className="flex items-center gap-2 self-start sm:self-auto">
+              <span className="font-mono text-xs font-bold text-brand-purple bg-purple-50 px-2.5 py-1 rounded border border-purple-200 flex items-center gap-1.5">
+                <Hash className="w-3.5 h-3.5 text-brand-purple" />
+                {videoId}
+              </span>
+              <button
+                type="button"
+                onClick={handleCopyId}
+                className="text-[11px] font-semibold text-slate-600 hover:text-brand-purple hover:bg-slate-100 p-1 rounded transition-colors"
+                title="Copy Video ID"
+              >
+                {copiedId ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div className="p-3 rounded-pw-sm bg-brand-bg border border-brand-border">
+            <span className="text-brand-textSecondary block mb-1 font-medium">Video Title</span>
+            <p className="font-heading font-bold text-brand-textPrimary text-sm line-clamp-2">
+              {title || 'Untitled Video'}
+            </p>
+          </div>
+
+          <div className="p-3 rounded-pw-sm bg-brand-bg border border-brand-border">
+            <span className="text-brand-textSecondary block mb-1 font-medium flex items-center gap-1">
+              <BookOpen className="w-3.5 h-3.5 text-brand-purple" />
+              Subject
+            </span>
+            <span className="font-bold text-brand-textPrimary text-xs inline-block bg-purple-100 text-brand-purple px-2 py-0.5 rounded">
+              {subject || 'General'}
+            </span>
+          </div>
+
+          <div className="p-3 rounded-pw-sm bg-brand-bg border border-brand-border">
+            <span className="text-brand-textSecondary block mb-1 font-medium flex items-center gap-1">
+              <Award className="w-3.5 h-3.5 text-amber-600" />
+              Target Exam
+            </span>
+            <span className="font-bold text-amber-800 text-xs inline-block bg-amber-100 px-2 py-0.5 rounded border border-amber-200">
+              {targetExam || 'Not Exam Specific'}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Overview Cards: Uploaded Media & Selected Settings */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Input Assets Card */}
         <div className="bg-white border border-brand-border rounded-pw p-5 shadow-card space-y-4">
           <div className="flex items-center gap-2 border-b border-brand-border pb-3">
             <div className="w-8 h-8 rounded-pw-sm bg-brand-lavender text-brand-purple flex items-center justify-center">
-              <Sparkles className="w-4 h-4 text-brand-yellow" />
+              <FileImage className="w-4 h-4 text-brand-purple" />
             </div>
             <div>
               <h4 className="font-heading font-bold text-sm text-brand-textPrimary">

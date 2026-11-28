@@ -3,9 +3,11 @@ import distanceStrokes from './distanceStrokes.json';
 
 export const SAMPLE_PROJECTS: Project[] = [
   {
-    id: 'proj-1',
+    id: 'PW-MATH-001',
     title: 'Distance Between Two Points A(1, 2) and (4, 6) - Coordinate Geometry',
-    subject: 'Mathematics • Coordinate Geometry (Class 10)',
+    subject: 'Mathematics',
+    targetClass: 'Class 10',
+    targetExam: 'JEE Main',
     createdAt: '2026-11-27T10:30:00Z',
     updatedAt: '2026-11-27T11:15:00Z',
     status: 'completed',
@@ -95,9 +97,11 @@ export const SAMPLE_PROJECTS: Project[] = [
     ]
   },
   {
-    id: 'proj-2',
+    id: 'PW-PHY-001',
     title: 'Displacement to Zero Velocity - Calculus Mechanics (1.mov Reference)',
-    subject: 'Physics • Mechanics (Class 11)',
+    subject: 'Physics',
+    targetClass: 'Class 11',
+    targetExam: 'JEE Advanced',
     createdAt: '2026-11-26T14:20:00Z',
     updatedAt: '2026-11-26T14:45:00Z',
     status: 'completed',

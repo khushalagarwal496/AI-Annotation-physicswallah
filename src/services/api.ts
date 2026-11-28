@@ -104,7 +104,7 @@ export const ApiService = {
     onProgress?.('Multiplexing original audio and rendering 1080p MP4...', 95);
     await delay(600);
 
-    const newId = `proj-${Date.now()}`;
+    const newId = payload.id?.trim() || `PW-${payload.subject ? payload.subject.slice(0, 4).toUpperCase() : 'VID'}-${String(Math.floor(Math.random() * 900) + 100)}`;
     const questionName = payload.questionFile ? payload.questionFile.name : 'QuestionPPT.pptx - Google Slides.pdf';
     const audioName = payload.audioFile ? payload.audioFile.name : 'Audio.mpeg';
 
@@ -121,7 +121,9 @@ export const ApiService = {
     const newProject: Project = {
       id: newId,
       title: payload.title || 'Distance Between Two Points Solution',
-      subject: payload.subject || 'Mathematics • Coordinate Geometry',
+      subject: payload.subject || 'Mathematics',
+      targetClass: payload.targetClass || 'Class 10',
+      targetExam: payload.targetExam || 'Not Exam Specific',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       status: 'completed',

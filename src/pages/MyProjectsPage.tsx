@@ -35,6 +35,8 @@ export const MyProjectsPage: React.FC = () => {
     const matchesSearch =
       project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       project.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      project.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (project.targetExam && project.targetExam.toLowerCase().includes(searchQuery.toLowerCase())) ||
       project.questionFileName.toLowerCase().includes(searchQuery.toLowerCase());
 
     const matchesStatus =
@@ -227,8 +229,20 @@ export const MyProjectsPage: React.FC = () => {
                   {/* Body Content */}
                   <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
                     <div>
-                      <div className="text-[11px] font-bold text-brand-purple mb-1">
-                        {project.subject}
+                      <div className="flex items-center justify-between gap-1 mb-1.5">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="text-[10px] font-mono font-bold bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-200">
+                            {project.id}
+                          </span>
+                          <span className="text-[10px] font-bold text-brand-purple bg-purple-50 px-1.5 py-0.5 rounded">
+                            {project.subject}
+                          </span>
+                          {project.targetExam && project.targetExam !== 'Not Exam Specific' && (
+                            <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">
+                              {project.targetExam}
+                            </span>
+                          )}
+                        </div>
                       </div>
                       <Link
                         to={`/editor/${project.id}`}
@@ -303,14 +317,31 @@ export const MyProjectsPage: React.FC = () => {
                     {sortedProjects.map((project) => (
                       <tr key={project.id} className="hover:bg-brand-lavender/30 transition-colors">
                         <td className="py-4 px-6">
-                          <div className="font-heading font-bold text-brand-textPrimary truncate max-w-md">
-                            <Link to={`/editor/${project.id}`} className="hover:text-brand-purple">
-                              {project.title}
-                            </Link>
+                          <div className="flex items-center gap-2">
+                            <span className="text-[10px] font-mono font-bold bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-200">
+                              {project.id}
+                            </span>
+                            <div className="font-heading font-bold text-brand-textPrimary truncate max-w-md">
+                              <Link to={`/editor/${project.id}`} className="hover:text-brand-purple">
+                                {project.title}
+                              </Link>
+                            </div>
                           </div>
-                          <span className="text-xs text-brand-textSecondary">
-                            {project.subject} • {project.questionFileName}
-                          </span>
+                          <div className="flex items-center gap-1.5 text-xs text-brand-textSecondary mt-0.5">
+                            <span className="font-medium text-brand-purple bg-purple-50 px-1.5 py-0.2 rounded text-[11px]">
+                              {project.subject}
+                            </span>
+                            {project.targetExam && project.targetExam !== 'Not Exam Specific' && (
+                              <>
+                                <span>•</span>
+                                <span className="font-medium text-amber-700 bg-amber-50 px-1.5 py-0.2 rounded text-[11px] border border-amber-200">
+                                  {project.targetExam}
+                                </span>
+                              </>
+                            )}
+                            <span>•</span>
+                            <span>{project.questionFileName}</span>
+                          </div>
                         </td>
                         <td className="py-4 px-4 text-xs text-brand-textSecondary whitespace-nowrap">
                           {formatDate(project.createdAt)}
