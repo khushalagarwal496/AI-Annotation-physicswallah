@@ -8,9 +8,11 @@ import {
   Settings,
   Sparkles,
   ChevronRight,
-  BookOpenCheck
+  BookOpenCheck,
+  User
 } from 'lucide-react';
 import { useProjects } from '../../context/ProjectContext';
+import { useAuth } from '../../context/AuthContext';
 
 interface SidebarProps {
   className?: string;
@@ -19,6 +21,7 @@ interface SidebarProps {
 
 export const Sidebar: React.FC<SidebarProps> = ({ className = '', onCloseMobile }) => {
   const { projects } = useProjects();
+  const { user } = useAuth();
   const completedCount = projects.filter((p) => p.status === 'completed').length;
   const processingCount = projects.filter((p) => p.status === 'processing').length;
 
@@ -43,6 +46,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ className = '', onCloseMobile 
       badge: projects.length.toString()
     },
     {
+      name: 'Teacher Profile',
+      to: '/profile',
+      icon: User,
+      badge: 'Verified'
+    },
+    {
       name: 'Recent Exports',
       to: '/projects?status=completed',
       icon: Download,
@@ -60,18 +69,38 @@ export const Sidebar: React.FC<SidebarProps> = ({ className = '', onCloseMobile 
     <aside className={`w-64 bg-white border-r border-brand-border flex flex-col h-[calc(100vh-4.5rem)] sticky top-18 ${className}`}>
       {/* Teacher Profile Card */}
       <div className="p-4 border-b border-brand-border">
-        <div className="flex items-center gap-3 p-2 rounded-pw bg-brand-lavender/60">
-          <div className="w-10 h-10 rounded-full bg-brand-purple text-white flex items-center justify-center font-heading font-bold text-sm shadow-sm">
-            PW
-          </div>
+        <NavLink
+          to="/profile"
+          onClick={onCloseMobile}
+          className="flex items-center gap-3 p-2.5 rounded-pw bg-brand-lavender/60 hover:bg-purple-100 transition-colors group block"
+          title="Click to view educator profile"
+        >
+          {user?.avatar ? (
+            <img
+              src={user.avatar}
+              alt={user.name}
+              className="w-10 h-10 rounded-full object-cover border-2 border-brand-purple shadow-sm group-hover:scale-105 transition-transform flex-shrink-0"
+            />
+          ) : (
+            <div className="w-10 h-10 rounded-full bg-brand-purple text-white flex items-center justify-center font-heading font-bold text-sm shadow-sm group-hover:scale-105 transition-transform flex-shrink-0">
+              {user?.name?.slice(0, 2).toUpperCase() || 'PW'}
+            </div>
+          )}
           <div className="min-w-0 flex-1">
-            <h3 className="text-sm font-bold text-brand-textPrimary truncate">Physics Faculty</h3>
-            <p className="text-xs text-brand-purple font-medium flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              Pro Teacher Plan
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-brand-textPrimary truncate group-hover:text-brand-purple transition-colors">
+                {user?.name || 'Physics Faculty'}
+              </h3>
+              <ChevronRight className="w-3.5 h-3.5 text-brand-purple opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+            </div>
+            <p className="text-[11px] text-brand-purple font-medium truncate">
+              {user?.role || 'Senior Faculty'}
+            </p>
+            <p className="text-[10px] text-brand-textSecondary truncate">
+              ID: {user?.id || 'PW-FAC-2026-084'}
             </p>
           </div>
-        </div>
+        </NavLink>
       </div>
 
       {/* Nav Menu */}

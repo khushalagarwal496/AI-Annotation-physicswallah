@@ -13,9 +13,11 @@ import {
   ExternalLink,
   Search,
   Filter,
-  BarChart3
+  BarChart3,
+  User
 } from 'lucide-react';
 import { useProjects } from '../context/ProjectContext';
+import { useAuth } from '../context/AuthContext';
 import { Navbar } from '../components/common/Navbar';
 import { Sidebar } from '../components/common/Sidebar';
 import { StatusBadge } from '../components/common/StatusBadge';
@@ -25,6 +27,7 @@ import { Project } from '../types';
 
 export const DashboardPage: React.FC = () => {
   const { projects, deleteProject } = useProjects();
+  const { user } = useAuth();
   const [selectedExportProject, setSelectedExportProject] = useState<Project | null>(null);
 
   const totalProjects = projects.length;
@@ -62,32 +65,81 @@ export const DashboardPage: React.FC = () => {
         {/* Main Content Area */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-8 overflow-y-auto">
           {/* Welcome Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-pw border border-brand-border shadow-card">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-brand-purple bg-brand-lavender px-2.5 py-0.5 rounded-full">
-                  PW Faculty Portal
-                </span>
-                <span className="text-xs text-brand-textSecondary">Active Batch: JEE 2027</span>
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 bg-white p-6 rounded-pw border border-brand-border shadow-card">
+            <div className="flex items-start gap-4">
+              {/* Clickable Teacher Identity */}
+              <Link
+                to="/profile"
+                title="View Educator Profile"
+                className="group relative flex-shrink-0"
+              >
+                <img
+                  src={user?.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80'}
+                  alt={user?.name || 'Faculty'}
+                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-brand-purple group-hover:scale-105 transition-all shadow-md"
+                />
+                <div
+                  className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-[10px] text-white font-bold"
+                  title="Active Verified Educator"
+                >
+                  ✓
+                </div>
+              </Link>
+
+              <div className="space-y-1 min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link
+                    to="/profile"
+                    className="text-xs font-bold text-brand-purple bg-brand-lavender px-2.5 py-0.5 rounded-full hover:bg-purple-200 transition-colors inline-flex items-center gap-1"
+                  >
+                    <span>ID: {user?.id || 'PW-FAC-2026-084'}</span>
+                  </Link>
+                  <span className="text-xs text-brand-textSecondary truncate">
+                    {user?.institution || 'Physics Wallah Vidyapeeth'}
+                  </span>
+                  <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                    Verified Faculty
+                  </span>
+                </div>
+
+                <h1 className="font-heading font-extrabold text-2xl sm:text-3xl text-brand-textPrimary flex items-center gap-2 flex-wrap">
+                  <span>Welcome back,</span>
+                  <Link
+                    to="/profile"
+                    className="text-brand-purple hover:underline inline-flex items-center gap-1.5"
+                    title="Go to Teacher Profile"
+                  >
+                    {user?.name || 'Educator'}
+                  </Link>
+                </h1>
+
+                <p className="text-xs sm:text-sm text-brand-textSecondary">
+                  {user?.designation || user?.role || 'Senior Faculty'} • {user?.primarySubject || 'Mathematics & Physics'} • Ready to record today's synchronized whiteboard lectures.
+                </p>
               </div>
-              <h1 className="font-heading font-extrabold text-2xl sm:text-3xl text-brand-textPrimary">
-                Welcome to AI Annotation Studio
-              </h1>
-              <p className="text-xs sm:text-sm text-brand-textSecondary">
-                Create synchronized handwritten video solutions from your voice notes in minutes.
-              </p>
             </div>
 
-            <Link to="/create">
-              <PrimaryButton
-                variant="primary"
-                size="lg"
-                icon={<Plus className="w-5 h-5 text-brand-yellow" />}
-                className="w-full sm:w-auto"
-              >
-                Create New Video
-              </PrimaryButton>
-            </Link>
+            <div className="flex items-center gap-2.5 pt-2 lg:pt-0">
+              <Link to="/profile">
+                <button
+                  type="button"
+                  className="px-4 py-2.5 rounded-pw border border-brand-purple text-brand-purple font-bold text-sm hover:bg-brand-lavender transition-all flex items-center gap-2 shadow-sm"
+                >
+                  <User className="w-4 h-4" />
+                  <span>My Profile</span>
+                </button>
+              </Link>
+              <Link to="/create">
+                <PrimaryButton
+                  variant="primary"
+                  size="lg"
+                  icon={<Plus className="w-5 h-5 text-brand-yellow" />}
+                  className="w-full sm:w-auto"
+                >
+                  Create New Video
+                </PrimaryButton>
+              </Link>
+            </div>
           </div>
 
           {/* Metric Cards Row */}
