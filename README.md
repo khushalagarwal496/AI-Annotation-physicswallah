@@ -1,8 +1,10 @@
+<div align="center">
+
 # AI Annotation Studio — Physics Wallah Edition
 
-> **Transform teacher voice notes into authentic handwritten digital whiteboard videos with synchronized pen-stroke animations and milestone pedagogical pacing.**
+**Transform teacher voice notes into authentic handwritten digital whiteboard videos with synchronized pen-stroke animations and milestone pedagogical pacing.**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-5A4BDA?style=for-the-badge&logo=vercel&logoColor=white)](https://aiannotationpw.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Vercel-5A4BDA?style=for-the-badge&logo=vercel&logoColor=white)](https://aiannotationpw.vercel.app/)
 [![React](https://img.shields.io/badge/React-18.2.0-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.2.2-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-5.1.6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
@@ -10,41 +12,75 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![FFmpeg](https://img.shields.io/badge/FFmpeg-5.3.0-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)](https://ffmpeg.org/)
 
+<br/>
+
+### ⚡ Quick Navigation
+
+| 🚀 [**Overview**](#1-project-overview) | ⚙️ [**Workflow**](#2-how-the-project-works) | 🛠️ [**Tech Stack**](#3-technology-stack) | ✨ [**Features**](#4-core-features) | 🏛️ [**Architecture**](#5-system-architecture) | 💻 [**Setup**](#8-installation--local-setup-guide) | 🗺️ [**Roadmap**](#12-product-roadmap) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+
+</div>
+
 ---
 
 ## 📑 Table of Contents
 
-- [1. Project Overview](#1-project-overview)
-  - [The Problem](#the-problem)
-  - [The Solution](#the-solution)
-  - [Key Highlights](#key-highlights)
-- [2. How the Project Works](#2-how-the-project-works)
-- [3. Technology Stack](#3-technology-stack)
-  - [Verified Technologies Table](#verified-technologies-table)
-  - [Google Gemini AI Role & Roadmap Status](#google-gemini-ai-role--roadmap-status)
-  - [Faster-Whisper Acoustic Alignment](#faster-whisper-acoustic-alignment)
-  - [Native CoreGraphics (Quartz) & FFmpeg Renderer](#native-coregraphics-quartz--ffmpeg-renderer)
-- [4. Core Features](#4-core-features)
-  - [A. Smart Question & Document Upload](#a-smart-question--document-upload)
-  - [B. Audio Narration & Timestamped Transcript](#b-audio-narration--timestamped-transcript)
-  - [C. AI-Powered Question Understanding & Step Sequencing](#c-ai-powered-question-understanding--step-sequencing)
-  - [D. Natural Handwriting Annotation & Whiteboard Editor](#d-natural-handwriting-annotation--whiteboard-editor)
-  - [E. Synchronized Video Preview & 1080p Export](#e-synchronized-video-preview--1080p-export)
-  - [F. Teacher Account & Educator Identity Profile](#f-teacher-account--educator-identity-profile)
-  - [G. Future-Ready Voice Narration Modes (Teacher vs AI Voice)](#g-future-ready-voice-narration-modes-teacher-vs-ai-voice)
-- [5. System Architecture](#5-system-architecture)
-- [6. Mathematical Handwriting & Synchronization Engine](#6-mathematical-handwriting--synchronization-engine)
-- [7. Visual Showcase & Screenshots](#7-visual-showcase--screenshots)
-- [8. Installation & Local Setup Guide](#8-installation--local-setup-guide)
-  - [Prerequisites](#prerequisites)
-  - [Frontend Web Application](#frontend-web-application)
-  - [Local Video Rendering Engine (Python + FFmpeg)](#local-video-rendering-engine-python--ffmpeg)
-- [9. API Documentation & Architecture State](#9-api-documentation--architecture-state)
-- [10. Project Directory Structure](#10-project-directory-structure)
-- [11. Privacy, Data Safety & Security](#11-privacy-data-safety--security)
-- [12. Product Roadmap](#12-product-roadmap)
-- [13. Target Users](#13-target-users)
-- [14. Contribution & License](#14-contribution--license)
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="33%" align="left">🏛️ <b>Foundations & Workflow</b></th>
+      <th width="34%" align="left">⚡ <b>Studio Features & Engines</b></th>
+      <th width="33%" align="left">💻 <b>Developer Hub & Roadmap</b></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr valign="top">
+      <td>
+        <b>1. <a href="#1-project-overview">Project Overview</a></b><br>
+        &nbsp;&nbsp;├─ <a href="#the-problem">The Pedagogical Problem</a><br>
+        &nbsp;&nbsp;├─ <a href="#the-solution">The Voice-to-Board Solution</a><br>
+        &nbsp;&nbsp;└─ <a href="#key-highlights">Key Platform Highlights</a><br><br>
+        <b>2. <a href="#2-how-the-project-works">How the Project Works</a></b><br>
+        &nbsp;&nbsp;└─ <a href="#2-how-the-project-works">8-Stage Video Pipeline</a><br><br>
+        <b>3. <a href="#3-technology-stack">Technology Stack</a></b><br>
+        &nbsp;&nbsp;├─ <a href="#verified-technologies-table">Verified Tech Matrix</a><br>
+        &nbsp;&nbsp;├─ <a href="#google-gemini-ai-role--roadmap-status">Google Gemini AI (Roadmap)</a><br>
+        &nbsp;&nbsp;├─ <a href="#faster-whisper-acoustic-alignment">Faster-Whisper Forced Alignment</a><br>
+        &nbsp;&nbsp;└─ <a href="#native-coregraphics-quartz--ffmpeg-renderer">Quartz & FFmpeg Video Renderer</a>
+      </td>
+      <td>
+        <b>4. <a href="#4-core-features">Core Features Breakdown</a></b><br>
+        &nbsp;&nbsp;├─ <a href="#a-smart-question--document-upload">A. Smart Question Upload</a><br>
+        &nbsp;&nbsp;├─ <a href="#b-audio-narration--timestamped-transcript">B. Audio & Timestamped Transcript</a><br>
+        &nbsp;&nbsp;├─ <a href="#c-ai-powered-question-understanding--step-sequencing">C. AI Question Understanding</a><br>
+        &nbsp;&nbsp;├─ <a href="#d-natural-handwriting-annotation--whiteboard-editor">D. Natural Handwriting Editor</a><br>
+        &nbsp;&nbsp;├─ <a href="#e-synchronized-video-preview--1080p-export">E. Video Preview & 1080p Export</a><br>
+        &nbsp;&nbsp;├─ <a href="#f-teacher-account--educator-identity-profile">F. Teacher Profile & DP System</a><br>
+        &nbsp;&nbsp;└─ <a href="#g-future-ready-voice-narration-modes-teacher-vs-ai-voice">G. Voice Modes (Teacher vs AI)</a><br><br>
+        <b>5. <a href="#5-system-architecture">System Architecture</a></b><br>
+        &nbsp;&nbsp;└─ <a href="#5-system-architecture">Interactive Mermaid Architecture</a><br><br>
+        <b>6. <a href="#6-mathematical-handwriting--synchronization-engine">Handwriting Engine</a></b><br>
+        &nbsp;&nbsp;├─ <a href="#6-mathematical-handwriting--synchronization-engine">Parametric Vector Math</a><br>
+        &nbsp;&nbsp;└─ <a href="#dynamic-stroke-progress-calculation">Dynamic Progress Formula</a>
+      </td>
+      <td>
+        <b>7. <a href="#7-visual-showcase--screenshots">Visual Showcase & Assets</a></b><br>
+        &nbsp;&nbsp;└─ <a href="#7-visual-showcase--screenshots">Sample Slides & MP4 Media</a><br><br>
+        <b>8. <a href="#8-installation--local-setup-guide">Installation & Local Setup</a></b><br>
+        &nbsp;&nbsp;├─ <a href="#prerequisites">Prerequisites</a><br>
+        &nbsp;&nbsp;├─ <a href="#frontend-web-application">React 18 Frontend Setup</a><br>
+        &nbsp;&nbsp;└─ <a href="#local-video-rendering-engine-python--ffmpeg">Python & FFmpeg Renderer</a><br><br>
+        <b>9. <a href="#9-api-documentation--architecture-state">API Documentation</a></b><br>
+        &nbsp;&nbsp;└─ <a href="#future-rest-api-specification-planned-cloud-architecture">Planned REST API Spec</a><br><br>
+        <b>10. <a href="#10-project-directory-structure">Project Directory Tree</a></b><br>
+        <b>11. <a href="#11-privacy-data-safety--security">Privacy & Data Safety</a></b><br>
+        <b>12. <a href="#12-product-roadmap">Product Roadmap (v1.0 → v3.0)</a></b><br>
+        <b>13. <a href="#13-target-users">Target Educator Personas</a></b><br>
+        <b>14. <a href="#14-contribution--license">Contribution & License</a></b>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
