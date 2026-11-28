@@ -15,7 +15,7 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center justify-between h-18">
           {/* Brand Logo with PW Official Emblem */}
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-full overflow-hidden bg-black flex items-center justify-center shadow-soft-purple group-hover:scale-105 transition-transform duration-200 border-2 border-brand-purple/20">
+            <div className="w-10 h-10 rounded-full overflow-hidden bg-white flex items-center justify-center shadow-soft-purple group-hover:scale-105 transition-transform duration-200 border border-slate-200">
               <img
                 src="/pw_logo.png"
                 alt="PW Logo"

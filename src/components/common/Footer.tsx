@@ -29,7 +29,7 @@ export const Footer: React.FC = () => {
           {/* Brand Info */}
           <div className="md:col-span-1 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full overflow-hidden bg-black flex items-center justify-center shadow-soft-purple border border-slate-200">
+              <div className="w-10 h-10 rounded-full overflow-hidden bg-white flex items-center justify-center shadow-soft-purple border border-slate-200">
                 <img
                   src="/pw_logo.png"
                   alt="PW Logo"
