@@ -65,7 +65,7 @@ export const DashboardPage: React.FC = () => {
         {/* Main Content Area */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-8 overflow-y-auto">
           {/* Welcome Header */}
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 bg-white p-6 rounded-pw border border-brand-border shadow-card">
+          <div className="bg-white p-6 rounded-pw border border-brand-border shadow-card">
             <div className="flex items-start gap-4">
               {/* Clickable Teacher Identity */}
               <Link
@@ -117,28 +117,6 @@ export const DashboardPage: React.FC = () => {
                   {user?.designation || user?.role || 'Senior Faculty'} • {user?.primarySubject || 'Mathematics & Physics'} • Ready to record today's synchronized whiteboard lectures.
                 </p>
               </div>
-            </div>
-
-            <div className="flex items-center gap-2.5 pt-2 lg:pt-0">
-              <Link to="/profile">
-                <button
-                  type="button"
-                  className="px-4 py-2.5 rounded-pw border border-brand-purple text-brand-purple font-bold text-sm hover:bg-brand-lavender transition-all flex items-center gap-2 shadow-sm"
-                >
-                  <User className="w-4 h-4" />
-                  <span>My Profile</span>
-                </button>
-              </Link>
-              <Link to="/create">
-                <PrimaryButton
-                  variant="primary"
-                  size="lg"
-                  icon={<Plus className="w-5 h-5 text-brand-yellow" />}
-                  className="w-full sm:w-auto"
-                >
-                  Create New Video
-                </PrimaryButton>
-              </Link>
             </div>
           </div>
 

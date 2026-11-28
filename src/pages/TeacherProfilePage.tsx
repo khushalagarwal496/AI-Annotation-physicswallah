@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import {
   User,
@@ -27,7 +27,11 @@ import {
   KeyRound,
   FileCheck2,
   Trash2,
-  BookOpen
+  BookOpen,
+  Camera,
+  Upload,
+  X,
+  Image as ImageIcon
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useProjects } from '../context/ProjectContext';
@@ -38,6 +42,15 @@ import { StatusBadge } from '../components/common/StatusBadge';
 import { TeacherRole, TeacherPreferences } from '../types/auth';
 
 type TabType = 'overview' | 'professional' | 'subjects' | 'videos' | 'settings';
+
+const AVATAR_PRESETS = [
+  { id: '1', label: 'Faculty Portrait 1', url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=280&q=80' },
+  { id: '2', label: 'Faculty Portrait 2', url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=280&q=80' },
+  { id: '3', label: 'Faculty Portrait 3', url: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=280&q=80' },
+  { id: '4', label: 'Faculty Portrait 4', url: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=280&q=80' },
+  { id: '5', label: 'Faculty Portrait 5', url: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=280&q=80' },
+  { id: '6', label: 'Faculty Portrait 6', url: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=280&q=80' }
+];
 
 export const TeacherProfilePage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -67,6 +80,55 @@ export const TeacherProfilePage: React.FC = () => {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [passwordSuccess, setPasswordSuccess] = useState(false);
   const [passwordError, setPasswordError] = useState('');
+
+  // Photo / DP Upload state
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
+  const [photoPreview, setPhotoPreview] = useState<string>('');
+  const [photoCustomUrl, setPhotoCustomUrl] = useState<string>('');
+  const [photoUploadError, setPhotoUploadError] = useState<string>('');
+
+  const handleOpenPhotoModal = () => {
+    setPhotoPreview(user?.avatar || '');
+    setPhotoCustomUrl('');
+    setPhotoUploadError('');
+    setIsPhotoModalOpen(true);
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+      setPhotoUploadError('File size exceeds 5MB limit. Please choose a smaller image.');
+      return;
+    }
+
+    if (!file.type.startsWith('image/')) {
+      setPhotoUploadError('Please select a valid image file (PNG, JPG, JPEG, WEBP).');
+      return;
+    }
+
+    setPhotoUploadError('');
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setPhotoPreview(reader.result);
+        setPhotoCustomUrl('');
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleSavePhoto = () => {
+    const finalAvatar = photoCustomUrl.trim() || photoPreview || user?.avatar || '';
+    if (finalAvatar) {
+      updateProfile({ avatar: finalAvatar });
+    }
+    setIsPhotoModalOpen(false);
+    setShowSuccessToast(true);
+    setTimeout(() => setShowSuccessToast(false), 4000);
+  };
 
   // Sync activeTab with URL query param
   useEffect(() => {
@@ -203,9 +265,14 @@ export const TeacherProfilePage: React.FC = () => {
           {/* Profile Header Card */}
           <div className="bg-white rounded-pw border border-brand-border shadow-card overflow-hidden">
             {/* Cover Banner */}
-            <div className="h-32 sm:h-40 bg-gradient-to-r from-brand-purple via-indigo-800 to-slate-900 relative">
+            <div className="h-32 sm:h-40 bg-gradient-to-r from-brand-purple via-[#6855F8] to-[#8675FF] relative overflow-hidden">
+              {/* Subtle ambient light shapes */}
+              <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-white/15 blur-xl pointer-events-none" />
+              <div className="absolute -bottom-8 left-1/3 w-36 h-36 rounded-full bg-brand-yellow/20 blur-lg pointer-events-none" />
+              <div className="absolute top-1/2 right-1/4 w-24 h-24 rounded-full bg-white/10 blur-md pointer-events-none" />
+
               <div className="absolute top-3 right-3 flex items-center gap-2">
-                <span className="text-[11px] font-bold text-white/90 bg-black/30 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/20 flex items-center gap-1.5">
+                <span className="text-[11px] font-bold text-white bg-white/15 backdrop-blur-md px-3 py-1 rounded-full border border-white/25 flex items-center gap-1.5 shadow-sm">
                   <Shield className="w-3.5 h-3.5 text-brand-yellow" />
                   <span>Physics Wallah Verified Faculty</span>
                 </span>
@@ -217,19 +284,30 @@ export const TeacherProfilePage: React.FC = () => {
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-14 sm:-mt-16 mb-4">
                 {/* Avatar & Core Badges */}
                 <div className="flex items-end gap-4">
-                  <div className="relative group">
+                  <div
+                    className="relative group cursor-pointer"
+                    onClick={handleOpenPhotoModal}
+                    title="Click to update Profile Picture (DP)"
+                  >
                     <img
                       src={currentTeacher.avatar}
                       alt={currentTeacher.name}
-                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-white object-cover shadow-card bg-white"
+                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-white object-cover shadow-card bg-white group-hover:brightness-90 transition-all"
                     />
+                    <div className="absolute inset-0 rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-[11px] font-bold gap-0.5">
+                      <Camera className="w-5 h-5 text-white" />
+                      <span className="bg-black/50 px-2 py-0.5 rounded-full text-[10px]">Change DP</span>
+                    </div>
                     <button
                       type="button"
-                      onClick={() => handleTabChange('settings')}
-                      className="absolute bottom-1 right-1 p-1.5 rounded-full bg-brand-purple text-white shadow-soft-purple hover:scale-105 transition-transform"
-                      title="Update Profile Photo"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleOpenPhotoModal();
+                      }}
+                      className="absolute bottom-1 right-1 p-2 rounded-full bg-brand-purple text-white shadow-soft-purple hover:scale-110 transition-transform"
+                      title="Update Profile Photo (DP)"
                     >
-                      <Edit3 className="w-3.5 h-3.5" />
+                      <Camera className="w-3.5 h-3.5" />
                     </button>
                   </div>
 
@@ -275,6 +353,16 @@ export const TeacherProfilePage: React.FC = () => {
 
                 {/* Header CTA Buttons */}
                 <div className="flex items-center gap-2 self-start sm:self-end">
+                  <button
+                    type="button"
+                    onClick={handleOpenPhotoModal}
+                    className="px-3 py-2 rounded-pw-sm text-xs font-bold border border-brand-border bg-white text-brand-textPrimary hover:border-purple-300 hover:text-brand-purple transition-colors flex items-center gap-1.5 shadow-xs"
+                    title="Change Profile Picture (DP)"
+                  >
+                    <Camera className="w-3.5 h-3.5 text-brand-purple" />
+                    <span>Change DP</span>
+                  </button>
+
                   <button
                     type="button"
                     onClick={() => {
@@ -798,6 +886,52 @@ export const TeacherProfilePage: React.FC = () => {
             {/* Tab 5: Account Settings */}
             {activeTab === 'settings' && (
               <div className="p-6 space-y-8 max-w-3xl">
+                {/* 0. Profile Photo / DP Section */}
+                <div className="space-y-4 p-4 rounded-pw bg-brand-bg border border-brand-border">
+                  <div className="border-b border-brand-border pb-2">
+                    <h3 className="font-heading font-bold text-sm text-brand-textPrimary flex items-center gap-2">
+                      <Camera className="w-4 h-4 text-brand-purple" />
+                      <span>Profile Photo & Display Picture (DP)</span>
+                    </h3>
+                    <p className="text-xs text-brand-textSecondary">
+                      Update your educator profile image visible across the platform
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row items-center gap-4">
+                    <div
+                      className="relative group cursor-pointer"
+                      onClick={handleOpenPhotoModal}
+                      title="Click to change DP"
+                    >
+                      <img
+                        src={currentTeacher.avatar}
+                        alt={currentTeacher.name}
+                        className="w-16 h-16 rounded-full object-cover border-2 border-brand-purple shadow-sm group-hover:brightness-90 transition-all"
+                      />
+                      <div className="absolute inset-0 rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <Camera className="w-4 h-4 text-white" />
+                      </div>
+                    </div>
+                    <div className="space-y-1 text-center sm:text-left flex-1">
+                      <div className="text-xs font-bold text-brand-textPrimary">{currentTeacher.name}</div>
+                      <p className="text-[11px] text-brand-textSecondary">
+                        Supports JPG, PNG, WEBP (Max 5MB), or select from curated faculty presets.
+                      </p>
+                      <div className="flex flex-wrap gap-2 pt-1 justify-center sm:justify-start">
+                        <button
+                          type="button"
+                          onClick={handleOpenPhotoModal}
+                          className="px-3.5 py-1.5 rounded-pw-sm bg-brand-purple text-white text-xs font-bold hover:bg-brand-purpleHover transition-colors inline-flex items-center gap-1.5 shadow-sm"
+                        >
+                          <Camera className="w-3.5 h-3.5" />
+                          <span>Upload / Select New DP</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 {/* 1. Change Password */}
                 <div className="space-y-4">
                   <div className="border-b border-brand-border pb-2">
@@ -942,6 +1076,160 @@ export const TeacherProfilePage: React.FC = () => {
           </div>
         </main>
       </div>
+
+      {/* Update Profile Photo / DP Modal */}
+      {isPhotoModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
+          <div className="bg-white rounded-pw border border-brand-border shadow-2xl max-w-lg w-full overflow-hidden space-y-0">
+            {/* Modal Header */}
+            <div className="p-5 border-b border-brand-border flex items-center justify-between bg-brand-bg/50">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-full bg-brand-lavender text-brand-purple flex items-center justify-center">
+                  <Camera className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="font-heading font-bold text-base text-brand-textPrimary">
+                    Update Profile Photo (DP)
+                  </h3>
+                  <p className="text-xs text-brand-textSecondary">
+                    Upload your picture from device or select a faculty avatar preset
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsPhotoModalOpen(false)}
+                className="p-1.5 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
+              {/* Photo Preview Section */}
+              <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-pw bg-brand-lavender/40 border border-brand-purple/20">
+                <div className="relative">
+                  <img
+                    src={photoCustomUrl.trim() || photoPreview || currentTeacher.avatar}
+                    alt="Preview DP"
+                    className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-3 border-brand-purple shadow-md bg-white"
+                  />
+                  <div className="absolute -bottom-1 -right-1 bg-brand-purple text-white p-1 rounded-full text-[10px]">
+                    <Check className="w-3.5 h-3.5" />
+                  </div>
+                </div>
+
+                <div className="space-y-2 text-center sm:text-left flex-1">
+                  <h4 className="text-sm font-bold text-brand-textPrimary">Active Photo Preview</h4>
+                  <p className="text-xs text-brand-textSecondary">
+                    This photo will be displayed across your digital whiteboard studio, dashboard, and public profile.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="px-3.5 py-1.5 rounded-pw-sm bg-brand-purple text-white font-bold text-xs hover:bg-brand-purpleHover transition-colors inline-flex items-center gap-1.5 shadow-sm"
+                  >
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>Upload Image from Device</span>
+                  </button>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={handleFileChange}
+                    className="hidden"
+                  />
+                </div>
+              </div>
+
+              {photoUploadError && (
+                <div className="p-3 rounded-pw-sm bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+                  {photoUploadError}
+                </div>
+              )}
+
+              {/* Preset Avatars */}
+              <div className="space-y-2.5">
+                <label className="block text-xs font-bold text-brand-textPrimary uppercase tracking-wider">
+                  Or Choose from Faculty Portrait Presets
+                </label>
+                <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
+                  {AVATAR_PRESETS.map((preset) => {
+                    const isSelected =
+                      (photoCustomUrl.trim() === '' && photoPreview === preset.url) ||
+                      (!photoPreview && currentTeacher.avatar === preset.url);
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        onClick={() => {
+                          setPhotoPreview(preset.url);
+                          setPhotoCustomUrl('');
+                          setPhotoUploadError('');
+                        }}
+                        className={`relative rounded-full p-1 transition-all group ${
+                          isSelected
+                            ? 'ring-3 ring-brand-purple scale-105'
+                            : 'hover:ring-2 hover:ring-brand-purple/50 opacity-80 hover:opacity-100'
+                        }`}
+                        title={preset.label}
+                      >
+                        <img
+                          src={preset.url}
+                          alt={preset.label}
+                          className="w-12 h-12 rounded-full object-cover shadow-xs"
+                        />
+                        {isSelected && (
+                          <div className="absolute top-0 right-0 w-4 h-4 rounded-full bg-brand-purple text-white flex items-center justify-center text-[10px]">
+                            ✓
+                          </div>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Custom Image URL Option */}
+              <div className="space-y-1.5 pt-2 border-t border-brand-border">
+                <label className="block text-xs font-bold text-brand-textPrimary">
+                  Or Paste Direct Image URL
+                </label>
+                <input
+                  type="url"
+                  value={photoCustomUrl}
+                  onChange={(e) => {
+                    setPhotoCustomUrl(e.target.value);
+                    setPhotoUploadError('');
+                  }}
+                  placeholder="https://example.com/my-photo.jpg"
+                  className="w-full text-xs px-3.5 py-2 rounded-pw-sm border border-brand-border focus:border-brand-purple focus:outline-none"
+                />
+              </div>
+            </div>
+
+            {/* Modal Actions */}
+            <div className="p-4 bg-brand-bg border-t border-brand-border flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setIsPhotoModalOpen(false)}
+                className="px-4 py-2 rounded-pw-sm border border-brand-border text-xs font-bold text-brand-textSecondary hover:bg-white transition-colors"
+              >
+                Cancel
+              </button>
+              <PrimaryButton
+                type="button"
+                variant="primary"
+                size="sm"
+                onClick={handleSavePhoto}
+              >
+                Save DP / Profile Photo
+              </PrimaryButton>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
